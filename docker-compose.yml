@@ -20,9 +20,9 @@ services:
 
       # Cấu hình Demo & Tài khoản Admin khởi tạo
       - Seed__DemoData=${SEED_DEMO_DATA:-true}
-      - Seed__DemoPassword=${SKY17_DEMO_PASSWORD:-Sky17@Dev2026}
+      - Seed__DemoPassword=${SKY17_DEMO_PASSWORD:-Admin@123}
       - Seed__AdminEmail=${SKY17_ADMIN_EMAIL:-}
-      - Seed__AdminPassword=${SKY17_ADMIN_PASSWORD:-}
+      - Seed__AdminPassword=${SKY17_ADMIN_PASSWORD:-Admin@123}
 
       # Dịch vụ bản đồ tính khoảng cách (OSRM)
       - Maps__OsrmBaseUrl=${MAPS_OSRM_URL:-https://router.project-osrm.org}
