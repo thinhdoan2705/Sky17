@@ -9,7 +9,7 @@ COPY src/Sky17.Infrastructure/Sky17.Infrastructure.csproj src/Sky17.Infrastructu
 COPY src/Sky17.Web/Sky17.Web.csproj src/Sky17.Web/
 RUN dotnet restore src/Sky17.Web/Sky17.Web.csproj
 COPY . .
-RUN dotnet publish src/Sky17.Web/Sky17.Web.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish src/Sky17.Web/Sky17.Web.csproj -c Release -o /app/publish
 
 # ---- runtime ----
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
