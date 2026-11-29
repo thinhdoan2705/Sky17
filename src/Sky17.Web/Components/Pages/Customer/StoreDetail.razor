@@ -5,12 +5,12 @@
 @if (Loading) { <Skeleton Cards="1" Lines="4" /> }
 else if (store is null)
 {
-    <PageTitle>Không tìm thấy | Sky 17</PageTitle>
+    <PageTitle>Không tìm thấy | Express Sky17</PageTitle>
     <EmptyState Icon="storefront" Title="Cửa hàng không tồn tại hoặc chưa hoạt động"><a class="btn" href="/stores">Xem cửa hàng khác</a></EmptyState>
 }
 else
 {
-    <PageTitle>@store.Store.Name | Sky 17</PageTitle>
+    <PageTitle>@store.Store.Name | Express Sky17</PageTitle>
     <header class="store-hero">
         <Thumb ImageUrl="@store.Store.LogoUrl" Glyph="@store.Store.Emoji" Alt="@store.Store.Name" Class="store-hero-art" />
         <div class="grow">

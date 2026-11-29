@@ -42,7 +42,8 @@ public class MainActivity : Activity
     private bool showingOffline;
 
     /// <summary>Driver and store apps must keep the realtime connection alive in the background.</summary>
-    internal static readonly bool IsAlwaysOn = !string.Equals(AppConfig.Flavor, "customer", StringComparison.Ordinal);
+    internal static readonly bool IsAlwaysOn = NeedsBackground(AppConfig.Flavor); // driver/store must hear new jobs/orders
+    private static bool NeedsBackground(string flavor) => flavor is "driver" or "seller";
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {

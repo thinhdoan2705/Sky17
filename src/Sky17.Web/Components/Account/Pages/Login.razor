@@ -14,10 +14,10 @@
 @inject IdentityRedirectManager RedirectManager
 @inject IWebHostEnvironment Env
 
-<PageTitle>@Portal.Title | Sky 17</PageTitle>
+<PageTitle>@Portal.Title | Express Sky17</PageTitle>
 
 <div class="login-portal login-@Portal.Key">
-    <span class="login-portal-icon"><Icon Name="@Portal.Icon" Size="26" Stroke="1.8" /></span>
+    <img class="login-portal-icon" src="@Portal.BrandIcon" alt="" width="56" height="56" />
     <div>
         <h1>@Portal.Title</h1>
         <p class="muted">@Portal.Subtitle</p>
@@ -61,12 +61,15 @@
     }
 </div>
 
+@if (!InNativeApp)
+{
 <div class="login-switch">
     @foreach (var p in LoginPortals.All.Where(p => p != Portal && p != LoginPortals.Admin))
     {
         <a href="@p.Path"><Icon Name="@p.Icon" Size="17" /> @(p == LoginPortals.Customer ? "Khách hàng" : p == LoginPortals.Seller ? "Người bán" : "Tài xế")</a>
     }
 </div>
+}
 
 @if (Env.IsDevelopment())
 {
@@ -85,6 +88,9 @@
     [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
 
     private LoginPortal Portal = LoginPortals.Customer;
+
+    /// <summary>Inside one of the Android apps (each app is a single portal, so no links to the other logins).</summary>
+    private bool InNativeApp => HttpContext.Request.Headers.UserAgent.ToString().Contains("Sky17App/", StringComparison.Ordinal);
 
     private string[] DemoAccounts => Portal.Key switch
     {
@@ -106,6 +112,13 @@
             return;
         }
         Portal = LoginPortals.All.FirstOrDefault(p => path.Equals(p.Path, StringComparison.OrdinalIgnoreCase)) ?? LoginPortals.Customer;
+
+        // The mobile apps open their login page on launch: someone already signed in for this portal goes straight in.
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && HttpContext.User.Identity?.IsAuthenticated == true && HttpContext.User.IsInRole(Portal.Role))
+        {
+            RedirectManager.RedirectTo(LoginPortals.IsSafeLocal(ReturnUrl) && ReturnUrl != "/" && LoginPortals.ForPath(ReturnUrl) == Portal ? ReturnUrl! : Portal.Home);
+            return;
+        }
 
         if (HttpMethods.IsGet(HttpContext.Request.Method))
             await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);

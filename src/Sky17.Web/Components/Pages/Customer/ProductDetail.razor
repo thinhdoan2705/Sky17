@@ -5,12 +5,12 @@
 @if (Loading) { <Skeleton Cards="1" Lines="4" /> }
 else if (product is null)
 {
-    <PageTitle>Không tìm thấy | Sky 17</PageTitle>
+    <PageTitle>Không tìm thấy | Express Sky17</PageTitle>
     <EmptyState Icon="fork-knife" Title="Sản phẩm không tồn tại hoặc đã ngừng bán"><a class="btn" href="/">Về trang chủ</a></EmptyState>
 }
 else
 {
-    <PageTitle>@product.Name | Sky 17</PageTitle>
+    <PageTitle>@product.Name | Express Sky17</PageTitle>
     <div class="product-detail">
         <div class="pd-media">
             <Thumb ImageUrl="@(selectedImage ?? product.Images.FirstOrDefault())" Glyph="@product.Emoji" Alt="@product.Name" Class="pd-photo" />

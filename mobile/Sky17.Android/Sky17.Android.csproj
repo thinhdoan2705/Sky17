@@ -2,9 +2,9 @@
 
   <!--
     Thin native Android shell around the hosted Sky 17 Blazor site (WebView).
-    One code base, three apps chosen at build time:
+    One code base, four apps chosen at build time; each opens its own login page:
       dotnet publish -c Release -p:Sky17App=customer -p:Sky17BaseUrl=https://sky17.example.vn
-      Sky17App = customer | driver | seller
+      Sky17App = customer (/login) | driver (/driver/login) | seller (/seller/login) | admin (/admin/login)
     See mobile/README.md.
   -->
 
@@ -35,23 +35,30 @@
     <OutputPath>bin\$(Sky17App)\$(Configuration)\</OutputPath>
   </PropertyGroup>
 
+  <!-- Start page = the app's own login page; a signed-in user is sent straight on to the app's home. -->
   <PropertyGroup Condition="'$(Sky17App)' == 'customer'">
     <ApplicationId>vn.sky17.customer</ApplicationId>
-    <Sky17Title>Sky 17</Sky17Title>
-    <Sky17StartPath>/</Sky17StartPath>
-    <Sky17Color>#1769E0</Sky17Color>
+    <Sky17Title>Express Sky17</Sky17Title>
+    <Sky17StartPath>/login</Sky17StartPath>
+    <Sky17Color>#F25A1D</Sky17Color>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Sky17App)' == 'driver'">
     <ApplicationId>vn.sky17.driver</ApplicationId>
-    <Sky17Title>Sky 17 Tài xế</Sky17Title>
-    <Sky17StartPath>/driver</Sky17StartPath>
-    <Sky17Color>#16A34A</Sky17Color>
+    <Sky17Title>Sky17 Tài xế</Sky17Title>
+    <Sky17StartPath>/driver/login</Sky17StartPath>
+    <Sky17Color>#F25A1D</Sky17Color>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Sky17App)' == 'seller'">
     <ApplicationId>vn.sky17.merchant</ApplicationId>
-    <Sky17Title>Sky 17 Cửa hàng</Sky17Title>
-    <Sky17StartPath>/seller</Sky17StartPath>
-    <Sky17Color>#F97316</Sky17Color>
+    <Sky17Title>Sky17 Cửa hàng</Sky17Title>
+    <Sky17StartPath>/seller/login</Sky17StartPath>
+    <Sky17Color>#F25A1D</Sky17Color>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Sky17App)' == 'admin'">
+    <ApplicationId>vn.sky17.admin</ApplicationId>
+    <Sky17Title>Sky17 Quản trị</Sky17Title>
+    <Sky17StartPath>/admin/login</Sky17StartPath>
+    <Sky17Color>#F25A1D</Sky17Color>
   </PropertyGroup>
 
   <ItemGroup>
@@ -59,8 +66,8 @@
   </ItemGroup>
 
   <Target Name="Sky17ValidateFlavor" BeforeTargets="BeforeBuild">
-    <Error Condition="'$(Sky17App)' != 'customer' and '$(Sky17App)' != 'driver' and '$(Sky17App)' != 'seller'"
-           Text="Sky17App must be customer, driver or seller (got '$(Sky17App)')." />
+    <Error Condition="'$(Sky17App)' != 'customer' and '$(Sky17App)' != 'driver' and '$(Sky17App)' != 'seller' and '$(Sky17App)' != 'admin'"
+           Text="Sky17App must be customer, driver, seller or admin (got '$(Sky17App)')." />
   </Target>
 
   <!-- Bake the flavour settings into C# constants (also used by the [Activity] attributes → manifest). -->

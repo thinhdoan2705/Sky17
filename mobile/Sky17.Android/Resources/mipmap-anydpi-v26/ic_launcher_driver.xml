@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generated artwork from branding/generate.ps1 (Express Sky17 driver icon, full-bleed); the launcher applies its mask. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@color/sky17_driver" />
-  <foreground android:drawable="@drawable/ic_launcher_fg" />
-  <monochrome android:drawable="@drawable/ic_launcher_fg" />
+  <background android:drawable="@color/sky17_brand" />
+  <foreground android:drawable="@mipmap/ic_launcher_driver_fg" />
 </adaptive-icon>

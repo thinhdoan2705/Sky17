@@ -1,6 +1,7 @@
 ﻿<#
 .SYNOPSIS
-  Builds the Sky 17 Android apps (customer, driver, store) as installable APKs.
+  Builds the Express Sky17 Android apps (customer, driver, store, admin) as installable APKs.
+  Each app opens its own login page: /login, /driver/login, /seller/login, /admin/login.
 
 .EXAMPLE
   ./mobile/build-android.ps1 -BaseUrl https://sky17.ten-mien.vn -CopyToWeb
@@ -9,14 +10,14 @@
 .NOTES
   -BaseUrl     The address where the Sky 17 website is hosted (baked in as default; changeable inside the app).
                Leave empty to build apps that ask for the address on first launch.
-  -Apps        Which apps to build: customer, driver, seller (default: all three).
+  -Apps        Which apps to build: customer, driver, seller, admin (default: all four).
   -CopyToWeb   Also copy the APKs to src/Sky17.Web/wwwroot/downloads so /tai-app offers them for download.
   -KeyStore    Release keystore. Without it the APKs are signed with this machine's debug key, which is fine
                for testing but phones can only update an app signed with the SAME key, so use one keystore forever.
 #>
 param(
     [string]$BaseUrl = '',
-    [string[]]$Apps = @('customer', 'driver', 'seller'),
+    [string[]]$Apps = @('customer', 'driver', 'seller', 'admin'),
     [string]$Version = '1.0.0',
     [int]$VersionCode = 1,
     [switch]$CopyToWeb,
@@ -29,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $PSScriptRoot 'Sky17.Android/Sky17.Android.csproj'
 $out = Join-Path $root 'artifacts/android'
-$names = @{ customer = 'sky17-customer.apk'; driver = 'sky17-driver.apk'; seller = 'sky17-merchant.apk' }
+$names = @{ customer = 'sky17-customer.apk'; driver = 'sky17-driver.apk'; seller = 'sky17-merchant.apk'; admin = 'sky17-admin.apk' }
 
 if ($BaseUrl -and $BaseUrl -notmatch '^https?://') { throw "BaseUrl must start with http:// or https:// (got '$BaseUrl')" }
 if (-not $BaseUrl) { Write-Warning 'No -BaseUrl: the apps will ask for the server address the first time they are opened.' }
@@ -37,7 +38,7 @@ if ($BaseUrl -like 'http://*') { Write-Warning 'http:// works for testing, but p
 New-Item -ItemType Directory -Force $out | Out-Null
 
 foreach ($app in $Apps) {
-    if (-not $names.ContainsKey($app)) { throw "Unknown app '$app' (customer | driver | seller)" }
+    if (-not $names.ContainsKey($app)) { throw "Unknown app '$app' (customer | driver | seller | admin)" }
     Write-Host "==> Building $app ($BaseUrl)" -ForegroundColor Cyan
     $publishDir = Join-Path $out "publish/$app"
     $dotnetArgs = @('publish', $project, '-c', 'Release', '-f', 'net10.0-android', '-o', $publishDir, '-nologo', '-v', 'q',

@@ -123,3 +123,7 @@ Global limiter: POSTs to `/Account/*` 10/min per IP (credential stuffing); other
 - Dish lists are rows (artwork · name/price · round add button) in an inset grouped list on phones and cards in columns on desktop; stores browse in a horizontal rail.
 - No emoji as UI icons in the customer app, login/register, menus and empty states: everything uses `Icon` (SF-Symbols-style SVG). Dishes and stores without a photo show their illustration on a neutral tile (`Thumb`) until the store uploads one.
 - Rationale and rules: `DESIGN_SYSTEM.md`, `UI_UX_GUIDELINES.md`.
+
+## D21. Express Sky17 branding and one Android app per portal
+- The supplied Express Sky17 artwork is the brand: `BrandLogo` (wordmark, light/dark) in every header, the portal's own icon on its login page, favicon/touch icon from the main icon. Source files live in `branding/source`; `branding/generate.ps1` derives the web and Android images, because the artwork has its background, rounded corners and shadow baked in (web needs transparency, Android adaptive icons need full-bleed art that the launcher masks).
+- Four independent Android apps: customer, driver, store and admin (`vn.sky17.admin`, new). Each starts at its own login page (`/login`, `/driver/login`, `/seller/login`, `/admin/login`). The login page sends a user who is already signed in for that portal straight to the portal home, so reopening an app does not ask for the password again. Inside an app (User-Agent `Sky17App/`) the links to the other portals' logins are hidden. Only driver and store keep the background connection.

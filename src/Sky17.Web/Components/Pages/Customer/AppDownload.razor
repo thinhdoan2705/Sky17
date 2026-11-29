@@ -2,21 +2,20 @@
 @page "/app"
 @inject IWebHostEnvironment Env
 
-<PageTitle>Tải ứng dụng | Sky 17</PageTitle>
-<PageHeader Title="Tải ứng dụng Sky 17" Subtitle="Cài ứng dụng Android cho khách hàng, tài xế và cửa hàng" />
+<PageHeader Title="Tải ứng dụng" Subtitle="Ứng dụng Android Express Sky17 cho khách hàng, tài xế, cửa hàng và quản trị" />
 
 <div class="app-downloads">
     @foreach (var a in Apps)
     {
         var file = Find(a.File);
         <section class="card app-download">
-            <div class="app-icon" style="background:@a.Color">⚡</div>
+            <img class="app-icon" src="brand/@a.Icon" alt="" width="64" height="64" />
             <div class="grow">
                 <h2>@a.Title</h2>
                 <p class="muted small">@a.Text</p>
                 @if (file is not null)
                 {
-                    <a class="btn" href="/downloads/@a.File" download>⬇ Tải APK (@Size(file.Length))</a>
+                    <a class="btn" href="/downloads/@a.File" download><Icon Name="arrow-down" Size="16" Stroke="2.2" /> Tải APK (@Size(file.Length))</a>
                     <span class="small muted d-block mt-1">Cập nhật @file.LastWriteTime.ToString("dd/MM/yyyy HH:mm")</span>
                 }
                 else
@@ -39,13 +38,14 @@
 </div>
 
 @code {
-    private sealed record AppInfo(string File, string Title, string Text, string Color);
+    private sealed record AppInfo(string File, string Title, string Text, string Icon);
 
     private static readonly AppInfo[] Apps =
     [
-        new("sky17-customer.apk", "Sky 17 — Khách hàng", "Tìm món, đặt đơn từ nhiều cửa hàng, theo dõi tài xế trên bản đồ.", "#1769E0"),
-        new("sky17-driver.apk", "Sky 17 Tài xế", "Chuông báo chuyến mới kể cả khi tắt màn hình, định vị GPS, các bước giao hàng & thu COD.", "#16A34A"),
-        new("sky17-merchant.apk", "Sky 17 Cửa hàng", "Chuông báo đơn mới, nhận/từ chối nhiều đơn cùng lúc, quản lý món và doanh thu.", "#F97316"),
+        new("sky17-customer.apk", "Express Sky17 — Khách hàng", "Mở vào trang đăng nhập khách hàng. Tìm món, đặt đơn từ nhiều cửa hàng, theo dõi tài xế trên bản đồ.", "icon-customer.png"),
+        new("sky17-driver.apk", "Sky17 Tài xế", "Mở vào trang đăng nhập tài xế. Chuông báo chuyến mới kể cả khi tắt màn hình, định vị GPS, các bước giao hàng & thu COD.", "icon-driver.png"),
+        new("sky17-merchant.apk", "Sky17 Cửa hàng", "Mở vào trang đăng nhập người bán. Chuông báo đơn mới, nhận/từ chối nhiều đơn cùng lúc, quản lý món và doanh thu.", "icon-store.png"),
+        new("sky17-admin.apk", "Sky17 Quản trị", "Mở vào trang đăng nhập quản trị (chỉ dành cho quản trị viên). Đơn hàng, đối tác, đối soát trên điện thoại.", "icon-admin.png"),
     ];
 
     private FileInfo? Find(string name)

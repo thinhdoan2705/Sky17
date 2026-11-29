@@ -1,17 +1,22 @@
-# Ứng dụng Android Sky 17 (Khách hàng · Tài xế · Cửa hàng)
+# Ứng dụng Android Express Sky17 (Khách hàng · Tài xế · Cửa hàng · Quản trị)
 
-Ba ứng dụng Android "vỏ" bọc trang web Sky 17 đã được host (Blazor Server) trong một WebView. Cả 3 dùng chung một mã nguồn C# (.NET 10 `net10.0-android`, thư mục `Sky17.Android/`). Ứng dụng nào được build do tham số `Sky17App` quyết định.
+Bốn ứng dụng Android độc lập, mỗi app là một "vỏ" bọc trang web Express Sky17 đã được host (Blazor Server) trong một WebView. Cả 4 dùng chung một mã nguồn C# (.NET 10 `net10.0-android`, thư mục `Sky17.Android/`). Ứng dụng nào được build do tham số `Sky17App` quyết định.
 
-| App | `Sky17App` | Package | Mở trang | Màu |
-|---|---|---|---|---|
-| **Sky 17** (khách hàng) | `customer` | `vn.sky17.customer` | `/` | xanh dương |
-| **Sky 17 Tài xế** | `driver` | `vn.sky17.driver` | `/driver` | xanh lá |
-| **Sky 17 Cửa hàng** | `seller` | `vn.sky17.merchant` | `/seller` | cam |
+**Mỗi app mở thẳng vào trang đăng nhập của riêng nó.** Nếu người dùng đã đăng nhập đúng vai trò, trang đăng nhập tự chuyển vào trang chủ của app. Bên trong app không có nút chuyển sang trang đăng nhập của vai trò khác.
+
+| App | `Sky17App` | Package | Mở trang | Sau khi đăng nhập | File APK | Icon |
+|---|---|---|---|---|---|---|
+| **Express Sky17** (khách hàng) | `customer` | `vn.sky17.customer` | `/login` | `/` | `sky17-customer.apk` | icon-customer |
+| **Sky17 Tài xế** | `driver` | `vn.sky17.driver` | `/driver/login` | `/driver` | `sky17-driver.apk` | icon-driver |
+| **Sky17 Cửa hàng** | `seller` | `vn.sky17.merchant` | `/seller/login` | `/seller` | `sky17-merchant.apk` | icon-store |
+| **Sky17 Quản trị** | `admin` | `vn.sky17.admin` | `/admin/login` | `/admin` | `sky17-admin.apk` | icon-admin |
+
+Icon lấy từ bộ nhận diện Express Sky17 (`branding/source`). `branding/generate.ps1` chuyển ảnh gốc (có nền và góc bo vẽ sẵn) thành adaptive icon tràn viền, để launcher của từng máy tự cắt theo hình tròn hoặc squircle. Quản trị viên vẫn có thể dùng web admin trên máy tính như cũ.
 
 Mọi tính năng nằm trên web, nên **cập nhật web là app có tính năng mới ngay, không cần cài lại**. Phần native chỉ làm những việc trang web không tự làm được:
 
 - **Chuông báo gốc** (`window.Sky17Native.ring/stopRing`, gọi từ `wwwroot/js/ringer.js`): phát nhạc chuông của điện thoại lặp lại, rung, hiện thông báo dạng heads-up hoặc toàn màn hình trên màn hình khóa. Có tác dụng **cả khi app đang chạy nền**.
-- **Luôn kết nối (Tài xế, Cửa hàng)**: một foreground service ("Đang trực tuyến · sẵn sàng nhận chuyến") cùng partial wake lock giữ kết nối realtime khi tắt màn hình hoặc chuyển app. WebView không bị tạm dừng. Nút Back ở trang gốc chỉ đưa app xuống nền chứ không thoát. Màn hình luôn sáng khi app đang mở.
+- **Luôn kết nối (chỉ Tài xế, Cửa hàng)**: một foreground service ("Đang trực tuyến · sẵn sàng nhận chuyến") cùng partial wake lock giữ kết nối realtime khi tắt màn hình hoặc chuyển app. WebView không bị tạm dừng. Nút Back ở trang gốc chỉ đưa app xuống nền chứ không thoát. Màn hình luôn sáng khi app đang mở.
 - **Quyền**: vị trí (hỏi ngay khi mở app Tài xế; khách hàng được hỏi khi bấm "Vị trí hiện tại") và thông báo (Android 13+). Có chọn ảnh khi tải ảnh món, gọi điện qua `tel:`. Bản đồ và chỉ đường mở bằng app bản đồ.
 - **Giữ trong app**: chỉ trang thuộc máy chủ đã cấu hình được mở trong app; các trang khác mở bằng trình duyệt hoặc app tương ứng.
 - **Mất mạng**: hiện trang "Không kết nối được máy chủ" có nút *Thử lại* và *Đổi địa chỉ máy chủ*.
@@ -22,7 +27,7 @@ Mọi tính năng nằm trên web, nên **cập nhật web là app có tính nă
 Yêu cầu: .NET SDK 10, workload Android (`dotnet workload install android`, hoặc `maui-android`), Android SDK (API 36) và JDK 17 trở lên.
 
 ```powershell
-# 3 APK, địa chỉ web thật của bạn (https khuyến nghị):
+# 4 APK, địa chỉ web thật của bạn (https khuyến nghị):
 ./mobile/build-android.ps1 -BaseUrl https://sky17.ten-mien.vn
 
 # Kèm chép APK vào wwwroot/downloads để người dùng tải ở <web>/tai-app:
@@ -33,9 +38,11 @@ keytool -genkeypair -v -keystore sky17.keystore -alias sky17 -keyalg RSA -keysiz
 ./mobile/build-android.ps1 -BaseUrl https://sky17.ten-mien.vn -KeyStore .\sky17.keystore -KeyAlias sky17 -KeyPassword ***
 ```
 
-Kết quả nằm ở `artifacts/android/`: `sky17-customer.apk`, `sky17-driver.apk`, `sky17-merchant.apk`. Mỗi APK chứa sẵn bản cho arm, arm64 và x64.
+Kết quả nằm ở `artifacts/android/`: `sky17-customer.apk`, `sky17-driver.apk`, `sky17-merchant.apk`, `sky17-admin.apk`. Mỗi APK chứa sẵn bản cho arm, arm64 và x64.
 
-Build lẻ một app: `dotnet publish mobile/Sky17.Android -c Release -f net10.0-android -p:Sky17App=driver -p:Sky17BaseUrl=https://...`
+Build lẻ một hoặc vài app: `./mobile/build-android.ps1 -Apps driver,admin -BaseUrl https://...` (hoặc `dotnet publish mobile/Sky17.Android -c Release -f net10.0-android -p:Sky17App=admin -p:Sky17BaseUrl=https://...`).
+
+Đổi logo/icon: thay file trong `branding/source` rồi chạy `powershell -ExecutionPolicy Bypass -File branding/generate.ps1`, sau đó build lại.
 
 Lưu ý:
 - **`https://` là bắt buộc trong thực tế**: điện thoại chỉ cho lấy GPS (vị trí tài xế, "vị trí hiện tại") trên trang https hoặc `localhost`. `http://` chỉ dùng để thử trong mạng nội bộ.

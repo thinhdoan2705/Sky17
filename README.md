@@ -56,10 +56,10 @@ Details, parameters and limitations: **[docs/DISPATCH_FLOW.md](docs/DISPATCH_FLO
 | `/Account/*` | All | Register (customer/seller/driver), forgot/reset password, change password, logout. `/Account/Login` forwards to the right portal login |
 
 ## Design
-Apple-HIG–style design system shared by all portals (light + dark mode): tokens and components in **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)**, rules and review checklist in **[UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md)**.
+Express Sky17 brand (artwork in `branding/`, regenerate with `branding/generate.ps1`) and an Apple-HIG–style design system shared by all portals (light + dark mode): tokens and components in **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)**, rules and review checklist in **[UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md)**.
 
 ## Android apps
-Three Android apps (customer, driver, store) wrap the hosted site and add native ringing, background connection and permissions. Build: `./mobile/build-android.ps1 -BaseUrl https://your-domain -CopyToWeb`, then users download them at `/tai-app`. Details: **[mobile/README.md](mobile/README.md)**.
+Four Android apps (customer, driver, store, admin) wrap the hosted site; each opens its own login page (`/login`, `/driver/login`, `/seller/login`, `/admin/login`). Driver and store add native ringing and a background connection. Build: `./mobile/build-android.ps1 -BaseUrl https://your-domain -CopyToWeb`, then users download them at `/tai-app`. Details: **[mobile/README.md](mobile/README.md)**.
 
 ## End-to-end tests (real browser / Android)
 ```bash
