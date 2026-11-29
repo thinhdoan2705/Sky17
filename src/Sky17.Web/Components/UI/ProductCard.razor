@@ -1,23 +1,24 @@
-<article class="card product @(Product.IsAvailable ? "" : "inactive")">
-    <a href="/products/@Product.Id">
-        <div class="product-photo">
-            @if (!string.IsNullOrEmpty(Product.ImageUrl)) { <img src="@Product.ImageUrl" alt="@Product.Name" loading="lazy" /> }
-            else { @Product.Emoji }
-        </div>
-        <h3>@Product.Name</h3>
+@* Dish row: artwork · name, store, price · round add button. Rows (not a grid of tiles) read faster on a phone
+   and keep the add button under the thumb; wider screens lay rows out in columns. *@
+<article class="product @(Product.IsAvailable ? "" : "inactive")">
+    <a class="product-main" href="/products/@Product.Id">
+        <Thumb ImageUrl="@Product.ImageUrl" Glyph="@Product.Emoji" Alt="@Product.Name" Class="product-photo" />
+        <span class="product-info">
+            <h3>@Product.Name</h3>
+            <span class="product-meta">@(HideStore ? Product.CategoryName : Product.StoreName + (Product.CategoryName is null ? "" : " · " + Product.CategoryName))</span>
+            <span class="product-price">@Fmt.Vnd(Product.Price)</span>
+        </span>
     </a>
-    <div class="muted small">@(HideStore ? Product.CategoryName : Product.StoreName + (Product.CategoryName is null ? "" : " · " + Product.CategoryName))</div>
-    <div class="product-foot">
-        <span class="product-price">@Fmt.Vnd(Product.Price)</span>
-        @if (!Product.IsAvailable)
-        {
-            <span class="stock-out">Tạm hết</span>
-        }
-        else if (OnAdd.HasDelegate)
-        {
-            <button class="btn btn-sm" disabled="@Disabled" @onclick="() => OnAdd.InvokeAsync(Product)" aria-label="Thêm @Product.Name vào giỏ">+ Thêm</button>
-        }
-    </div>
+    @if (!Product.IsAvailable)
+    {
+        <span class="stock-out">Tạm hết</span>
+    }
+    else if (OnAdd.HasDelegate)
+    {
+        <button class="add-btn" disabled="@Disabled" @onclick="() => OnAdd.InvokeAsync(Product)" aria-label="Thêm @Product.Name vào giỏ">
+            <Icon Name="plus" Size="18" Stroke="2.6" />
+        </button>
+    }
 </article>
 
 @code {

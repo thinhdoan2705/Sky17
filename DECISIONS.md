@@ -115,3 +115,11 @@ Global limiter: POSTs to `/Account/*` 10/min per IP (credential stuffing); other
 
 ## D13 (update). Rate limiting
 - Static files (GET/HEAD with a file extension) and the SignalR hub are no longer counted, and the general limit is 600 requests/min per IP. Phones on mobile CGNAT or a shop's wifi share one public IP, and counting every css/js/map file returned 429 to real users (found by the end-to-end test). Auth form posts stay at 10/min per IP.
+
+## D20. Design system v2: brand orange, semantic tokens, dark mode
+- Brand colour `#FF6B35` is used for graphics only (logo, promo art, highlights). Interactive elements use `--tint` `#D1470F`: white text on the brand colour is only 2.8:1, on `#D1470F` it is 4.55:1 (WCAG AA). Dark mode uses `#FF7A47` with dark text.
+- All colours, type sizes, radii, spacing and motion are semantic tokens at the top of `ios.css`. The older `sky17.css`/`app.css` read the same tokens, so dark mode (`prefers-color-scheme`) works across portals without rewriting them.
+- Customer tab bar is Trang chủ · Khám phá · Đơn hàng · Tài khoản; the cart moved to the nav bar (badge) and the floating cart.
+- Dish lists are rows (artwork · name/price · round add button) in an inset grouped list on phones and cards in columns on desktop; stores browse in a horizontal rail.
+- No emoji as UI icons in the customer app, login/register, menus and empty states: everything uses `Icon` (SF-Symbols-style SVG). Dishes and stores without a photo show their illustration on a neutral tile (`Thumb`) until the store uploads one.
+- Rationale and rules: `DESIGN_SYSTEM.md`, `UI_UX_GUIDELINES.md`.

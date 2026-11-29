@@ -17,7 +17,7 @@
         <div class="grid-2">
             <section class="card">
                 <div class="section-title"><h2>Đơn cần xử lý</h2><a href="/seller/orders" class="link">Xem tất cả →</a></div>
-                @if (d.ActionOrders.Count == 0) { <EmptyState Icon="✅" Title="Không có đơn cần xử lý" /> }
+                @if (d.ActionOrders.Count == 0) { <EmptyState Icon="checkmark-circle" Title="Không có đơn cần xử lý" /> }
                 @foreach (var o in d.ActionOrders)
                 {
                     <div class="row-item">
@@ -53,7 +53,7 @@
         </section>
         <section class="card">
             <div class="section-title"><h2>Sản phẩm bán chạy</h2><a class="link" href="/seller/products">Quản lý →</a></div>
-            @if (d.TopProducts.Count == 0) { <EmptyState Icon="▦" Title="Chưa có sản phẩm"><a class="btn" href="/seller/products/new">+ Thêm sản phẩm</a></EmptyState> }
+            @if (d.TopProducts.Count == 0) { <EmptyState Icon="grid" Title="Chưa có sản phẩm"><a class="btn" href="/seller/products/new">+ Thêm sản phẩm</a></EmptyState> }
             <div class="product-list">
                 @foreach (var p in d.TopProducts)
                 {

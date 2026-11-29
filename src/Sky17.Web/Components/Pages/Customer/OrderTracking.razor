@@ -7,7 +7,7 @@
 else if (order is null)
 {
     <PageTitle>Không tìm thấy | Sky 17</PageTitle>
-    <EmptyState Icon="📦" Title="Không tìm thấy đơn hàng"><a class="btn" href="/orders">Về danh sách đơn</a></EmptyState>
+    <EmptyState Icon="shippingbox" Title="Không tìm thấy đơn hàng"><a class="btn" href="/orders">Về danh sách đơn</a></EmptyState>
 }
 else
 {
@@ -23,15 +23,15 @@ else
 
     @if (Placed == 1 && order.Status == OrderStatus.Pending)
     {
-        <div class="alert alert-success">🎉 Đặt hàng thành công! Cửa hàng sẽ sớm xác nhận đơn của bạn. Trang này tự cập nhật khi có thay đổi.</div>
+        <div class="alert alert-success"><Icon Name="checkmark-circle" Size="18" /> Đặt hàng thành công! Cửa hàng sẽ sớm xác nhận đơn của bạn. Trang này tự cập nhật khi có thay đổi.</div>
     }
     @if (order.Status == OrderStatus.Cancelled) { <div class="alert alert-danger">Đơn đã hủy: @order.CancelReason</div> }
     @if (order.Status == OrderStatus.DeliveryFailed) { <div class="alert alert-danger">Giao hàng chưa thành công: @order.FailureReason. Bộ phận vận hành sẽ liên hệ bạn.</div> }
 
     @if (!OrderStateMachine.IsTerminal(order.Status) && order.Status != OrderStatus.DeliveryFailed)
     {
-        <div class="card mb-2 searching" style="background:linear-gradient(110deg,#eaf2ff,#fff)">
-            <div class="radar">@StatusEmoji</div>
+        <div class="card mb-2 searching">
+            <div class="radar"><Icon Name="@StatusIcon" Size="26" Stroke="1.8" /></div>
             <div class="grow">
                 <h2 style="margin:0 0 4px">@StatusHeadline</h2>
                 <div class="muted">@StatusSub</div>
@@ -63,28 +63,28 @@ else
                 <h2>Giao đến</h2>
                 <p class="mb-0"><b>@order.RecipientName</b> · @order.RecipientPhone</p>
                 <p class="muted">@order.DeliveryAddress</p>
-                @if (!string.IsNullOrEmpty(order.DeliveryAddressDetail)) { <p class="small">🏢 @order.DeliveryAddressDetail</p> }
-                @if (!string.IsNullOrEmpty(order.DeliveryNote)) { <p class="small">📝 @order.DeliveryNote</p> }
+                @if (!string.IsNullOrEmpty(order.DeliveryAddressDetail)) { <p class="small with-icon"><Icon Name="building" Size="15" /> @order.DeliveryAddressDetail</p> }
+                @if (!string.IsNullOrEmpty(order.DeliveryNote)) { <p class="small with-icon"><Icon Name="note" Size="15" /> @order.DeliveryNote</p> }
             </section>
             <section class="card">
                 <h2>Cửa hàng</h2>
                 <p class="mb-0"><b>@order.StoreName</b></p>
                 <p class="muted small mb-1">@order.PickupAddress</p>
-                <a class="link" href="@Fmt.Tel(order.PickupPhone)">📞 @order.PickupPhone</a>
+                <a class="link with-icon" href="@Fmt.Tel(order.PickupPhone)"><Icon Name="phone" Size="16" /> @order.PickupPhone</a>
             </section>
             <section class="card">
                 <h2>Tài xế</h2>
                 @if (order.DriverName is not null && order.Status is not (OrderStatus.Cancelled or OrderStatus.Returned))
                 {
                     <div class="row-item">
-                        <div class="avatar">🛵</div>
+                        <div class="avatar"><Icon Name="scooter" Size="20" /></div>
                         <div class="grow"><strong>@order.DriverName</strong><span class="small muted">@order.DriverPlate</span></div>
-                        @if (OrderStateMachine.IsInDelivery(order.Status)) { <a class="btn btn-soft btn-sm" href="@Fmt.Tel(order.DriverPhone)">📞 Gọi</a> }
+                        @if (OrderStateMachine.IsInDelivery(order.Status)) { <a class="btn btn-soft btn-sm" href="@Fmt.Tel(order.DriverPhone)"><Icon Name="phone" Size="15" /> Gọi</a> }
                     </div>
                 }
                 else
                 {
-                    <p class="muted mb-0">@(order.IsSearchingDriver ? "🔎 Đang tìm tài xế gần quán nhất..." : "Chưa có tài xế.")</p>
+                    <p class="muted mb-0">@(order.IsSearchingDriver ? "Đang tìm tài xế gần quán nhất…" : "Chưa có tài xế.")</p>
                 }
             </section>
         </div>
@@ -121,10 +121,10 @@ else
         base.Dispose();
     }
 
-    private string StatusEmoji => order!.Status switch
+    private string StatusIcon => order!.Status switch
     {
-        OrderStatus.Pending => "🏪", OrderStatus.Confirmed => "🔎", OrderStatus.ArrivedAtStore => "🍱",
-        OrderStatus.ArrivedAtCustomer => "📍", _ => "🛵",
+        OrderStatus.Pending => "storefront", OrderStatus.Confirmed => "search", OrderStatus.ArrivedAtStore => "bag",
+        OrderStatus.ArrivedAtCustomer => "location", _ => "scooter",
     };
 
     private string StatusHeadline => order!.Status switch

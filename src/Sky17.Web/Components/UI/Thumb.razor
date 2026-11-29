@@ -1,0 +1,21 @@
+@* Product / store artwork: the uploaded photo, or — until the store uploads one — the item's illustration
+   centred on a soft tile. Fixed aspect ratio so lists never jump while images load. *@
+<span class="thumb-art @Class" style="@(Size is { } s ? $"width:{s}px;height:{s}px" : null)">
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <img src="@ImageUrl" alt="@Alt" loading="lazy" decoding="async" />
+    }
+    else
+    {
+        <span class="thumb-glyph" role="img" aria-label="@Alt">@Glyph</span>
+    }
+</span>
+
+@code {
+    [Parameter] public string? ImageUrl { get; set; }
+    /// <summary>Illustration shown when there is no photo yet.</summary>
+    [Parameter] public string? Glyph { get; set; }
+    [Parameter] public string Alt { get; set; } = "";
+    [Parameter] public int? Size { get; set; }
+    [Parameter] public string? Class { get; set; }
+}

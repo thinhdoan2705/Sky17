@@ -5,7 +5,7 @@
 <PageHeader Title="Lịch sử chuyến" Subtitle="Các chuyến giao đã hoàn tất, thất bại hoặc đã hủy" />
 
 @if (Loading) { <Skeleton Lines="6" /> }
-else if (page is null || page.TotalCount == 0) { <div class="card"><EmptyState Icon="▤" Title="Chưa có chuyến nào" /></div> }
+else if (page is null || page.TotalCount == 0) { <div class="card"><EmptyState Icon="list" Title="Chưa có chuyến nào" /></div> }
 else
 {
     <div class="card">

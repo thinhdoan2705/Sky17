@@ -13,7 +13,7 @@
         </select>
     </div>
     @if (Loading) { <Skeleton Lines="8" /> }
-    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="⚿" Title="Không tìm thấy tài khoản" /> }
+    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="key" Title="Không tìm thấy tài khoản" /> }
     else
     {
         <div class="table-scroll">

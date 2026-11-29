@@ -1,12 +1,14 @@
+@* Empty / zero state: SF-style icon in a soft circle, a short title, one helpful line and an optional action. *@
 <div class="empty-state">
-    <div class="icon">@Icon</div>
+    <div class="empty-icon">@if (Sky17.Web.Components.UI.Icon.Has(Icon)) { <Icon Name="@Icon" Size="30" Stroke="1.7" /> } else { @Icon }</div>
     <h3>@Title</h3>
     @if (!string.IsNullOrEmpty(Text)) { <p>@Text</p> }
     @ChildContent
 </div>
 
 @code {
-    [Parameter] public string Icon { get; set; } = "📭";
+    /// <summary>An <see cref="Icon"/> name (e.g. "tray", "bag", "receipt").</summary>
+    [Parameter] public string Icon { get; set; } = "tray";
     [Parameter] public string Title { get; set; } = "Chưa có dữ liệu";
     [Parameter] public string? Text { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }

@@ -3,7 +3,7 @@
 @inject IAdminService Admin
 
 @if (Loading) { <Skeleton Cards="1" Lines="6" /> }
-else if (d is null) { <EmptyState Icon="🏪" Title="Không tìm thấy cửa hàng"><a class="btn" href="/admin/stores">Về danh sách</a></EmptyState> }
+else if (d is null) { <EmptyState Icon="storefront" Title="Không tìm thấy cửa hàng"><a class="btn" href="/admin/stores">Về danh sách</a></EmptyState> }
 else
 {
     <PageHeader Title="@($"{d.Store.Emoji} {d.Store.Name}")" Subtitle="@d.Store.Address">

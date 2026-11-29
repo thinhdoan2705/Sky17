@@ -55,6 +55,9 @@ Details, parameters and limitations: **[docs/DISPATCH_FLOW.md](docs/DISPATCH_FLO
 | `/login` · `/seller/login` · `/driver/login` · `/admin/login` | Per portal | Separate login pages; each accepts only accounts with that role (customers: phone number, partners: e-mail) |
 | `/Account/*` | All | Register (customer/seller/driver), forgot/reset password, change password, logout. `/Account/Login` forwards to the right portal login |
 
+## Design
+Apple-HIG–style design system shared by all portals (light + dark mode): tokens and components in **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)**, rules and review checklist in **[UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md)**.
+
 ## Android apps
 Three Android apps (customer, driver, store) wrap the hosted site and add native ringing, background connection and permissions. Build: `./mobile/build-android.ps1 -BaseUrl https://your-domain -CopyToWeb`, then users download them at `/tai-app`. Details: **[mobile/README.md](mobile/README.md)**.
 
@@ -63,7 +66,7 @@ Three Android apps (customer, driver, store) wrap the hosted site and add native
 npm i -g playwright-core                     # uses the installed Chrome
 node tests/e2e/full-flow.js http://localhost:5271     # whole flow, 2 customers, store, driver, admin
 node tests/e2e/android-apps.js http://localhost:5271  # drives the Android apps on an emulator (see mobile/README.md)
-node tests/e2e/screenshots.js http://localhost:5271 shots   # screenshots of every main screen
+VIEWPORT=393x852 node tests/e2e/screenshots.js http://localhost:5271 shots   # screenshots of every main screen (also 430x932)
 ```
 
 ## Production / Docker

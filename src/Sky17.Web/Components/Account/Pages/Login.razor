@@ -17,7 +17,7 @@
 <PageTitle>@Portal.Title | Sky 17</PageTitle>
 
 <div class="login-portal login-@Portal.Key">
-    <span class="login-portal-icon">@Portal.Icon</span>
+    <span class="login-portal-icon"><Icon Name="@Portal.Icon" Size="26" Stroke="1.8" /></span>
     <div>
         <h1>@Portal.Title</h1>
         <p class="muted">@Portal.Subtitle</p>
@@ -28,7 +28,7 @@
 @if (wrongPortal is not null)
 {
     <div class="alert alert-info small">Tài khoản của bạn thuộc <b>@PortalName(wrongPortal)</b>.
-        <a class="link" href="@wrongPortal.Path">Đăng nhập tại @wrongPortal.Path →</a></div>
+        <a class="link" href="@wrongPortal.Path">Đăng nhập tại @wrongPortal.Path</a></div>
 }
 <EditForm Model="Input" method="post" OnValidSubmit="LoginUser" FormName="login">
     <DataAnnotationsValidator />
@@ -57,14 +57,14 @@
     <a class="link" href="/Account/ForgotPassword">Quên mật khẩu?</a>
     @if (Portal.RegisterUrl is not null)
     {
-        <a class="link" href="@Portal.RegisterUrl">@(Portal == LoginPortals.Customer ? "Tạo tài khoản mới →" : "Đăng ký làm đối tác →")</a>
+        <a class="link" href="@Portal.RegisterUrl">@(Portal == LoginPortals.Customer ? "Tạo tài khoản mới" : "Đăng ký làm đối tác")</a>
     }
 </div>
 
 <div class="login-switch">
     @foreach (var p in LoginPortals.All.Where(p => p != Portal && p != LoginPortals.Admin))
     {
-        <a href="@p.Path">@p.Icon @(p == LoginPortals.Customer ? "Khách hàng" : p == LoginPortals.Seller ? "Người bán" : "Tài xế")</a>
+        <a href="@p.Path"><Icon Name="@p.Icon" Size="17" /> @(p == LoginPortals.Customer ? "Khách hàng" : p == LoginPortals.Seller ? "Người bán" : "Tài xế")</a>
     }
 </div>
 

@@ -5,13 +5,13 @@
 @inject IAdministrativeUnits Units
 
 <PageHeader Title="Sổ địa chỉ" Subtitle="Địa chỉ nhận hàng đã lưu">
-    <Actions><button class="btn" @onclick="New">+ Thêm địa chỉ</button></Actions>
+    <Actions><button class="btn btn-sm" @onclick="New"><Icon Name="plus" Size="16" Stroke="2.4" /> Thêm</button></Actions>
 </PageHeader>
 
 @if (Loading) { <Skeleton Lines="4" /> }
 else if (list.Count == 0)
 {
-    <div class="card"><EmptyState Icon="📍" Title="Chưa có địa chỉ" Text="Thêm địa chỉ để đặt hàng nhanh hơn."><button class="btn" @onclick="New">+ Thêm địa chỉ</button></EmptyState></div>
+    <div class="card"><EmptyState Icon="location" Title="Chưa có địa chỉ" Text="Thêm địa chỉ để đặt hàng nhanh hơn."><button class="btn" @onclick="New">+ Thêm địa chỉ</button></EmptyState></div>
 }
 else
 {
@@ -25,9 +25,9 @@ else
                 </div>
                 <p class="mb-0"><b>@a.RecipientName</b> · @a.PhoneNumber</p>
                 <p class="muted">@a.FullText</p>
-                <p class="small @(a.Latitude is null ? "danger-text" : "success-text")">@(a.Latitude is null ? "⚠ Chưa ghim vị trí trên bản đồ" : "📍 Đã ghim vị trí")</p>
-                @if (!string.IsNullOrEmpty(a.Note)) { <p class="small">🏢 @a.Note</p> }
-                @if (!a.HasAdministrativeUnit) { <p class="small danger-text">⚠ Địa chỉ cũ: vui lòng bấm “Sửa” để chọn lại Phường/Xã theo danh mục mới.</p> }
+                <p class="small @(a.Latitude is null ? "danger-text" : "success-text")"><Icon Name="@(a.Latitude is null ? "warning" : "location")" Size="14" /> @(a.Latitude is null ? "Chưa ghim vị trí trên bản đồ" : "Đã ghim vị trí")</p>
+                @if (!string.IsNullOrEmpty(a.Note)) { <p class="small with-icon"><Icon Name="building" Size="14" /> @a.Note</p> }
+                @if (!a.HasAdministrativeUnit) { <p class="small danger-text"><Icon Name="warning" Size="14" /> Địa chỉ cũ: vui lòng bấm “Sửa” để chọn lại Phường/Xã theo danh mục mới.</p> }
                 <div class="flex flex-wrap">
                     <button class="btn btn-soft btn-sm" @onclick="() => Edit(a.Id)">Sửa</button>
                     @if (!a.IsDefault) { <button class="btn btn-outline btn-sm" disabled="@Busy" @onclick="() => SetDefault(a.Id)">Đặt mặc định</button> }

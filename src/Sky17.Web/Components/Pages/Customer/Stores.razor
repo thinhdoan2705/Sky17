@@ -9,7 +9,7 @@
 </div>
 
 @if (Loading) { <Skeleton Lines="4" /> }
-else if (stores.Count == 0) { <EmptyState Icon="🏪" Title="Không tìm thấy cửa hàng" /> }
+else if (stores.Count == 0) { <EmptyState Icon="storefront" Title="Không tìm thấy cửa hàng" /> }
 else
 {
     <div class="store-grid">@foreach (var s in stores) { <StoreCard Store="s" /> }</div>

@@ -6,7 +6,7 @@
 
 <div class="card">
     @if (Loading) { <Skeleton Lines="8" /> }
-    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="🔔" Title="Chưa có thông báo" /> }
+    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="bell" Title="Chưa có thông báo" /> }
     else
     {
         <div class="table-scroll">

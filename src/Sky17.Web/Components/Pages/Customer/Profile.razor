@@ -22,16 +22,16 @@ else
         <section class="card">
             <h2>Tài khoản</h2>
             <div class="row-item"><span class="grow muted">Vai trò</span><b>@string.Join(", ", me.Roles.Select(Labels.RoleText))</b></div>
-            @if (me.Roles.Contains(Roles.Admin)) { <a class="row-item" href="/admin"><span class="grow">🛡️ Trang quản trị</span>›</a> }
-            @if (me.Roles.Contains(Roles.Seller)) { <a class="row-item" href="/seller"><span class="grow">🏪 Quản lý cửa hàng</span>›</a> }
-            @if (me.Roles.Contains(Roles.Driver)) { <a class="row-item" href="/driver"><span class="grow">🛵 Ứng dụng tài xế</span>›</a> }
+            @if (me.Roles.Contains(Roles.Admin)) { <a class="row-item" href="/admin"><span class="row-icon tinted"><Icon Name="shield" Size="18" /></span><span class="grow">Trang quản trị</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a> }
+            @if (me.Roles.Contains(Roles.Seller)) { <a class="row-item" href="/seller"><span class="row-icon tinted"><Icon Name="storefront" Size="18" /></span><span class="grow">Quản lý cửa hàng</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a> }
+            @if (me.Roles.Contains(Roles.Driver)) { <a class="row-item" href="/driver"><span class="row-icon tinted"><Icon Name="scooter" Size="18" /></span><span class="grow">Ứng dụng tài xế</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a> }
             @if (me.Roles.Contains(Roles.Customer))
             {
-                <a class="row-item" href="/orders"><span class="grow">📦 Đơn hàng của tôi</span>›</a>
-                <a class="row-item" href="/addresses"><span class="grow">📍 Sổ địa chỉ</span>›</a>
+                <a class="row-item" href="/orders"><span class="row-icon tinted"><Icon Name="receipt" Size="18" /></span><span class="grow">Đơn hàng của tôi</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a>
+                <a class="row-item" href="/addresses"><span class="row-icon tinted"><Icon Name="location" Size="18" /></span><span class="grow">Sổ địa chỉ</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a>
             }
-            <a class="row-item" href="/notifications"><span class="grow">🔔 Thông báo</span>›</a>
-            <a class="row-item" href="/Account/Manage/ChangePassword" data-enhance-nav="false"><span class="grow">🔑 Đổi mật khẩu</span>›</a>
+            <a class="row-item" href="/notifications"><span class="row-icon tinted"><Icon Name="bell" Size="18" /></span><span class="grow">Thông báo</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a>
+            <a class="row-item" href="/Account/Manage/ChangePassword" data-enhance-nav="false"><span class="row-icon tinted"><Icon Name="key" Size="18" /></span><span class="grow">Đổi mật khẩu</span><Icon Name="chevron-right" Size="16" Stroke="2.2" Class="row-chevron" /></a>
             <form action="/Account/Logout" method="post" data-enhance="false" class="mt-2">
                 <AntiforgeryToken />
                 <input type="hidden" name="returnUrl" value="/" />

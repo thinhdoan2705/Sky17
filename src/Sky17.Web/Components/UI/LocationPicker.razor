@@ -13,7 +13,7 @@
         <div class="geo-results">
             @foreach (var r in results)
             {
-                <button type="button" class="dd-item" @onclick="() => ChooseAsync(r)">📍 @r.Label</button>
+                <button type="button" class="dd-item" @onclick="() => ChooseAsync(r)"><Icon Name="location" Size="16" /> @r.Label</button>
             }
         </div>
     }
@@ -24,10 +24,10 @@
 </div>
 <div @ref="el" class="sky-map" style="height:@Height"></div>
 <div class="sky-map-tools">
-    <button type="button" class="btn btn-soft btn-sm" @onclick="LocateAsync">🎯 Dùng vị trí hiện tại</button>
+    <button type="button" class="btn btn-soft btn-sm" @onclick="LocateAsync"><Icon Name="crosshair" Size="16" /> Dùng vị trí hiện tại</button>
     @if (Latitude is not null)
     {
-        <span class="small muted grow">Đã ghim: @Latitude?.ToString("0.00000"), @Longitude?.ToString("0.00000")</span>
+        <span class="small grow with-icon success-text" title="@Latitude?.ToString("0.00000"), @Longitude?.ToString("0.00000")"><Icon Name="checkmark-circle" Size="16" /> Đã ghim vị trí</span>
         <button type="button" class="btn btn-ghost btn-sm" @onclick="ClearAsync">Bỏ ghim</button>
     }
     else

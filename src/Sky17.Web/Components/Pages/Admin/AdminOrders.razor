@@ -22,7 +22,7 @@
         </div>
     </div>
     @if (Loading) { <Skeleton Lines="8" /> }
-    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="📭" Title="Không tìm thấy đơn hàng" /> }
+    else if (page is null || page.TotalCount == 0) { <EmptyState Icon="tray" Title="Không tìm thấy đơn hàng" /> }
     else
     {
         <div class="table-scroll">

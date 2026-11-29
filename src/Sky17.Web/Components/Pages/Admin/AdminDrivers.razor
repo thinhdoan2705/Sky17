@@ -16,7 +16,7 @@
         <input class="search" placeholder="Tên, biển số, SĐT..." @bind="search" @bind:event="oninput" @bind:after="ReloadAsync" aria-label="Tìm tài xế" />
     </div>
     @if (Loading) { <Skeleton Lines="6" /> }
-    else if (list.Count == 0) { <EmptyState Icon="🛵" Title="Không có tài xế" /> }
+    else if (list.Count == 0) { <EmptyState Icon="scooter" Title="Không có tài xế" /> }
     else
     {
         <div class="table-scroll">

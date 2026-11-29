@@ -37,7 +37,7 @@ else
         </section>
         <section class="card">
             <div class="section-title"><h2>Trạng thái đơn hôm nay</h2><span class="tag">@d.OrdersToday đơn</span></div>
-            @if (d.OrdersToday == 0) { <EmptyState Icon="📭" Title="Chưa có đơn hôm nay" /> }
+            @if (d.OrdersToday == 0) { <EmptyState Icon="tray" Title="Chưa có đơn hôm nay" /> }
             @foreach (var (status, count) in d.TodayByStatus)
             {
                 var pct = d.OrdersToday == 0 ? 0 : count * 100 / d.OrdersToday;

@@ -3,7 +3,7 @@
 @inject IAdminService Admin
 
 @if (Loading) { <Skeleton Cards="1" Lines="6" /> }
-else if (d is null) { <EmptyState Icon="🛵" Title="Không tìm thấy tài xế"><a class="btn" href="/admin/drivers">Về danh sách</a></EmptyState> }
+else if (d is null) { <EmptyState Icon="scooter" Title="Không tìm thấy tài xế"><a class="btn" href="/admin/drivers">Về danh sách</a></EmptyState> }
 else
 {
     <PageHeader Title="@d.Driver.FullName" Subtitle="@($"{d.Driver.VehicleType} · {d.Driver.LicensePlate} · {d.ServiceArea}")">
@@ -18,7 +18,7 @@ else
     <div class="grid-2">
         <section class="card">
             <h2>Chuyến giao</h2>
-            @if (d.Deliveries.Count == 0) { <EmptyState Icon="📭" Title="Chưa có chuyến giao" /> }
+            @if (d.Deliveries.Count == 0) { <EmptyState Icon="tray" Title="Chưa có chuyến giao" /> }
             @foreach (var j in d.Deliveries)
             {
                 <a class="row-item" href="/admin/orders/@j.OrderId">

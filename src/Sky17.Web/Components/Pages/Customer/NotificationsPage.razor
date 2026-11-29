@@ -5,19 +5,19 @@
 
 <PageHeader Title="Thông báo" Subtitle="Cập nhật mới nhất về đơn hàng và tài khoản">
     <Actions>
-        @if (items.Any(i => !i.IsRead)) { <button class="btn btn-soft" disabled="@Busy" @onclick="MarkAllAsync">✓ Đánh dấu đã đọc</button> }
+        @if (items.Any(i => !i.IsRead)) { <button class="btn btn-soft" disabled="@Busy" @onclick="MarkAllAsync"><Icon Name="check" Size="16" Stroke="2.4" /> Đánh dấu đã đọc</button> }
     </Actions>
 </PageHeader>
 
 @if (Loading) { <Skeleton Lines="6" /> }
-else if (items.Count == 0) { <div class="card"><EmptyState Icon="🔔" Title="Chưa có thông báo" /></div> }
+else if (items.Count == 0) { <div class="card"><EmptyState Icon="bell" Title="Chưa có thông báo" /></div> }
 else
 {
     <div class="card">
         @foreach (var n in items)
         {
             <div class="row-item" style="@(n.IsRead ? "" : "background:#f4f8ff;border-radius:10px;padding-left:10px")">
-                <div class="avatar">@(n.Type switch { "order" => "📦", "job" => "🛵", "settlement" => "💰", "store" => "🏪", "driver" => "🪪", _ => "🔔" })</div>
+                <div class="avatar"><Icon Name="@(n.Type switch { "order" => "bag", "job" => "scooter", "settlement" => "wallet", "store" => "storefront", "driver" => "person", _ => "bell" })" Size="20" /></div>
                 <div class="grow">
                     <strong>@n.Title</strong>
                     <span class="small">@n.Message</span>

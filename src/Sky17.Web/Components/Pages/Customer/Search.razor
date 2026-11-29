@@ -7,13 +7,13 @@
 
 <PageHeader Title="Tìm món ăn" Subtitle="@(string.IsNullOrWhiteSpace(Q) ? "Các cửa hàng gần bạn và thực đơn" : $"Kết quả cho “{Q}”")" />
 
-<form class="flex mb-1" @onsubmit="Go">
-    <input class="search grow" placeholder="Tên món, cửa hàng..." @bind="term" aria-label="Từ khóa" />
-    <button class="btn" type="submit">Tìm</button>
+<form class="search-field home-search" @onsubmit="Go" role="search">
+    <Icon Name="search" Size="18" />
+    <input type="search" placeholder="Tên món, cửa hàng" @bind="term" aria-label="Từ khóa" />
 </form>
 
 <div class="search-location">
-    <span class="muted small">📍 Khoảng cách tính từ:</span>
+    <span class="row-icon tinted"><Icon Name="location" Size="17" /></span><span class="muted small">Tính từ</span>
     @if (savedPoints.Count > 0)
     {
         <select aria-label="Chọn điểm giao" value="@(Location.AddressId?.ToString() ?? "")" @onchange="PickAddress">
@@ -27,7 +27,7 @@
         <b class="small">@Location.Label</b>
     }
     <button type="button" class="btn btn-soft btn-sm" disabled="@locating" @onclick="UseDeviceLocation">
-        @(locating ? "Đang lấy vị trí…" : "🎯 Vị trí hiện tại")
+        <Icon Name="crosshair" Size="16" /> @(locating ? "Đang lấy…" : "Vị trí hiện tại")
     </button>
 </div>
 @if (!Location.HasPoint)
@@ -39,7 +39,7 @@
 @if (Loading) { <Skeleton Lines="6" /> }
 else if (groups.Count == 0)
 {
-    <div class="card mt-2"><EmptyState Icon="🔍" Title="Không tìm thấy món phù hợp" Text="Thử từ khóa khác như “cà phê”, “phở”, “bánh mì”." /></div>
+    <div class="card mt-2"><EmptyState Icon="search" Title="Không tìm thấy món phù hợp" Text="Thử từ khóa khác như “cà phê”, “phở”, “bánh mì”." /></div>
 }
 else
 {
@@ -49,7 +49,7 @@ else
         <section class="card store-result">
             <div class="store-result-head">
                 <a class="store-result-name" href="/stores/@g.Store.Id">
-                    <span class="store-emoji">@g.Store.Emoji</span>
+                    <Thumb Glyph="@g.Store.Emoji" Alt="@g.Store.Name" Class="store-emoji" />
                     <span>
                         <b>@g.Store.Name</b>
                         <span class="km-badge @(g.DistanceKm is null ? "unknown" : "")" title="Khoảng cách đường chim bay">
@@ -58,7 +58,7 @@ else
                         <span class="small muted d-block">@g.Store.Tagline @(g.Store.IsOpenNow ? "" : "· Đang đóng cửa")</span>
                     </span>
                 </a>
-                <a class="link small" href="/stores/@g.Store.Id">Xem quán →</a>
+                <a class="section-link" href="/stores/@g.Store.Id">Xem quán <Icon Name="chevron-right" Size="14" Stroke="2.4" /></a>
             </div>
             @if (g.StoreNameMatched) { <p class="small muted mb-0">Tên cửa hàng khớp từ khóa — thực đơn của quán:</p> }
             <div class="product-list">@foreach (var p in g.Products) { <ProductCard Product="p" OnAdd="Add" HideStore="true" /> }</div>

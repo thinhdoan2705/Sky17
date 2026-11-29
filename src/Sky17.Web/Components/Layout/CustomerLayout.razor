@@ -6,21 +6,24 @@
 
 <div class="customer-page">
     <header class="shop-header">
-        <a class="logo" href="/" style="padding:0"><span class="logo-mark"><Icon Name="bolt" Size="20" Stroke="2.2" /></span>SHIP <em>SKY 17</em></a>
+        <a class="logo" href="/" aria-label="Sky 17 · Trang chủ"><span class="logo-mark"><Icon Name="bolt" Size="18" Stroke="2.2" /></span><span class="logo-word">Sky 17</span></a>
         <form class="search-field shop-search-form" @onsubmit="Search" role="search">
             <Icon Name="search" Size="18" />
             <input type="search" placeholder="Tìm đồ ăn, thức uống, cửa hàng" @bind="query" aria-label="Tìm kiếm" />
         </form>
-        <nav class="shop-nav">
-            <NavLink href="/stores">Cửa hàng</NavLink>
+        <nav class="shop-nav" aria-label="Điều hướng chính">
+            <NavLink href="/search">Khám phá</NavLink>
             <AuthorizeView Roles="Customer">
                 <NavLink href="/orders">Đơn hàng</NavLink>
-                <NavLink href="/cart">Giỏ hàng@(Cart.Count > 0 ? $" ({Cart.Count})" : "")</NavLink>
             </AuthorizeView>
-            <NotificationBell />
-            <UserMenu />
         </nav>
-        <div class="mobile-actions">
+        <div class="header-actions">
+            <AuthorizeView Roles="Customer">
+                <a class="icon-circle" href="/cart" aria-label="@(Cart.Count > 0 ? $"Giỏ hàng, {Cart.Count} món" : "Giỏ hàng")">
+                    <Icon Name="bag" Size="21" />
+                    @if (Cart.Count > 0) { <span class="badge-dot">@Cart.Count</span> }
+                </a>
+            </AuthorizeView>
             <NotificationBell />
             <UserMenu />
         </div>
@@ -31,14 +34,17 @@
     <AuthorizeView Roles="Customer">
         @if (Cart.Count > 0 && IsShoppingPage)
         {
-            <a class="shop-floating-cart" href="/cart"><Icon Name="cart" Size="20" /> Xem giỏ hàng · @Cart.Count món</a>
+            <a class="shop-floating-cart" href="/cart">
+                <span class="fc-count">@Cart.Count</span>
+                <span class="fc-label">Xem giỏ hàng</span>
+                <Icon Name="chevron-right" Size="18" Stroke="2.2" />
+            </a>
         }
     </AuthorizeView>
     <nav class="mobile-tabs" aria-label="Điều hướng">
         <NavLink href="/" Match="NavLinkMatch.All" ActiveClass="active"><Icon Name="house" /><span>Trang chủ</span></NavLink>
-        <NavLink href="/search" ActiveClass="active"><Icon Name="search" /><span>Tìm món</span></NavLink>
+        <NavLink href="/search" ActiveClass="active"><Icon Name="compass" /><span>Khám phá</span></NavLink>
         <NavLink href="/orders" ActiveClass="active"><Icon Name="receipt" /><span>Đơn hàng</span></NavLink>
-        <NavLink href="/cart" ActiveClass="active" class="tab-cart"><Icon Name="cart" />@if (Cart.Count > 0) { <b class="tab-badge">@Cart.Count</b> }<span>Giỏ hàng</span></NavLink>
         <NavLink href="/profile" ActiveClass="active"><Icon Name="person-circle" /><span>Tài khoản</span></NavLink>
     </nav>
 </div>

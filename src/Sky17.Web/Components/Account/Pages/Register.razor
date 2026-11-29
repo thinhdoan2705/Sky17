@@ -11,9 +11,9 @@
 <p class="muted">Chọn vai trò của bạn trên Sky 17.</p>
 
 <div class="radio-cards">
-    <a class="radio-card @(Kind == "customer" ? "active" : "")" href="/Account/Register?kind=customer"><span>🛍️</span>Khách hàng</a>
-    <a class="radio-card @(Kind == "seller" ? "active" : "")" href="/Account/Register?kind=seller"><span>🏪</span>Người bán</a>
-    <a class="radio-card @(Kind == "driver" ? "active" : "")" href="/Account/Register?kind=driver"><span>🛵</span>Tài xế</a>
+    <a class="radio-card @(Kind == "customer" ? "active" : "")" href="/Account/Register?kind=customer"><Icon Name="bag" Size="24" Stroke="1.8" />Khách hàng</a>
+    <a class="radio-card @(Kind == "seller" ? "active" : "")" href="/Account/Register?kind=seller"><Icon Name="storefront" Size="24" Stroke="1.8" />Người bán</a>
+    <a class="radio-card @(Kind == "driver" ? "active" : "")" href="/Account/Register?kind=driver"><Icon Name="scooter" Size="24" Stroke="1.8" />Tài xế</a>
 </div>
 
 @if (Kind != "customer")
@@ -97,7 +97,7 @@
 
 <div class="auth-links">
     <span class="muted">Đã có tài khoản?</span>
-    <a class="link" href="@(Kind == "seller" ? "/seller/login" : Kind == "driver" ? "/driver/login" : "/login")">Đăng nhập →</a>
+    <a class="link" href="@(Kind == "seller" ? "/seller/login" : Kind == "driver" ? "/driver/login" : "/login")">Đăng nhập</a>
 </div>
 
 @code {

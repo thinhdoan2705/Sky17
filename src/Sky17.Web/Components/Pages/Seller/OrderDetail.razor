@@ -4,7 +4,7 @@
     @if (Loading) { <Skeleton Cards="1" Lines="5" /> }
     else if (order is null)
     {
-        <EmptyState Icon="📦" Title="@(LoadError ?? "Không tìm thấy đơn hàng")"><a class="btn" href="/seller/orders">Về danh sách</a></EmptyState>
+        <EmptyState Icon="shippingbox" Title="@(LoadError ?? "Không tìm thấy đơn hàng")"><a class="btn" href="/seller/orders">Về danh sách</a></EmptyState>
     }
     else
     {

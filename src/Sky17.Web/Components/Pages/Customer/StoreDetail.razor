@@ -6,35 +6,37 @@
 else if (store is null)
 {
     <PageTitle>Không tìm thấy | Sky 17</PageTitle>
-    <EmptyState Icon="🏪" Title="Cửa hàng không tồn tại hoặc chưa hoạt động"><a class="btn" href="/stores">Xem cửa hàng khác</a></EmptyState>
+    <EmptyState Icon="storefront" Title="Cửa hàng không tồn tại hoặc chưa hoạt động"><a class="btn" href="/stores">Xem cửa hàng khác</a></EmptyState>
 }
 else
 {
     <PageTitle>@store.Store.Name | Sky 17</PageTitle>
-    <div class="store-banner">
-        <div class="store-art">@store.Store.Emoji</div>
+    <header class="store-hero">
+        <Thumb ImageUrl="@store.Store.LogoUrl" Glyph="@store.Store.Emoji" Alt="@store.Store.Name" Class="store-hero-art" />
         <div class="grow">
-            <h1 style="margin:0 0 6px;color:#fff">@store.Store.Name</h1>
-            <p>@(store.Store.Tagline ?? "") · @store.Store.ProductCount món</p>
-            <p class="small">📍 @store.Store.Address</p>
-            <p class="small">🕘 @(store.Store.OpenTime == store.Store.CloseTime ? "Mở cửa 24/7" : $"{store.Store.OpenTime:HH\\:mm} – {store.Store.CloseTime:HH\\:mm}") ·
-                @(store.Store.IsOpenNow ? "Đang nhận đơn" : "Hiện không nhận đơn")</p>
+            <h1>@store.Store.Name</h1>
+            <p class="store-hero-meta">@(string.IsNullOrEmpty(store.Store.Tagline) ? "" : store.Store.Tagline + " · ")@store.Store.ProductCount món</p>
+            <span class="tile-status @(store.Store.IsOpenNow ? "open" : "")">@(store.Store.IsOpenNow ? "Đang nhận đơn" : "Hiện không nhận đơn")</span>
         </div>
-    </div>
+    </header>
     @if (!store.Store.IsOpenNow)
     {
-        <div class="alert alert-warning">Cửa hàng đang đóng cửa hoặc tạm nghỉ, bạn có thể xem thực đơn nhưng chưa thể đặt đơn.</div>
+        <div class="alert alert-warning"><Icon Name="clock" Size="18" /> Cửa hàng đang đóng cửa hoặc tạm nghỉ. Bạn có thể xem thực đơn nhưng chưa thể đặt đơn.</div>
     }
-    @if (!string.IsNullOrEmpty(store.Description)) { <p class="muted">@store.Description</p> }
-    @if (store.Store.Latitude is { } slat && store.Store.Longitude is { } slng)
-    {
-        <details class="card mb-2" style="padding:14px">
-            <summary class="strong" style="cursor:pointer">🗺️ Xem vị trí cửa hàng trên bản đồ</summary>
-            <div class="mt-1"><MapView Markers="@([new(slat, slng, store.Store.Name, "store")])" Height="240px" /></div>
-        </details>
-    }
+    @if (!string.IsNullOrEmpty(store.Description)) { <p class="store-about">@store.Description</p> }
+    <div class="inset-list mb-2">
+        <div class="list-row"><span class="row-icon"><Icon Name="location" Size="18" /></span><span class="grow">@store.Store.Address</span></div>
+        <div class="list-row"><span class="row-icon"><Icon Name="clock" Size="18" /></span><span class="grow">@(store.Store.OpenTime == store.Store.CloseTime ? "Mở cửa 24/7" : $"Mở cửa {store.Store.OpenTime:HH:mm} – {store.Store.CloseTime:HH:mm}")</span></div>
+        @if (store.Store.Latitude is { } slat && store.Store.Longitude is { } slng)
+        {
+            <details class="list-disclosure">
+                <summary class="list-row"><span class="row-icon"><Icon Name="map" Size="18" /></span><span class="grow">Xem vị trí trên bản đồ</span><Icon Name="chevron-down" Size="16" Stroke="2.2" Class="disclosure-chevron" /></summary>
+                <div class="disclosure-body"><MapView Markers="@([new(slat, slng, store.Store.Name, "store")])" Height="220px" /></div>
+            </details>
+        }
+    </div>
 
-    <div class="tabs">
+    <div class="tabs segmented scroll-x" role="tablist" aria-label="Danh mục thực đơn">
         <button class="@(category is null ? "active" : "")" @onclick="() => category = null">Tất cả</button>
         @foreach (var c in store.Categories)
         {
@@ -42,7 +44,7 @@ else
         }
     </div>
     var list = store.Products.Where(p => category is null || p.CategoryName == category).ToList();
-    @if (list.Count == 0) { <EmptyState Icon="🍽️" Title="Chưa có món" /> }
+    @if (list.Count == 0) { <EmptyState Icon="fork-knife" Title="Chưa có món" /> }
     else
     {
         <div class="product-list">@foreach (var p in list) { <ProductCard Product="p" OnAdd="Add" Disabled="!store.Store.IsOpenNow" /> }</div>

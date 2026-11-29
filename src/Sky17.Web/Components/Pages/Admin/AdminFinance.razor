@@ -29,7 +29,7 @@
         <p class="small muted">@(tab == "drivers"
             ? "Số tiền tài xế phải nộp = COD đã thu − thu nhập tài xế. Lập phiếu, nhận tiền, rồi xác nhận phiếu."
             : "Số tiền trả cửa hàng = giá trị món − phí nền tảng, cho các đơn đã giao chưa đối soát.")</p>
-        @if (rows.Count == 0) { <EmptyState Icon="✓" Title="Không có khoản nào cần đối soát" /> }
+        @if (rows.Count == 0) { <EmptyState Icon="checkmark-circle" Title="Không có khoản nào cần đối soát" /> }
         else
         {
             <div class="table-scroll">
@@ -60,7 +60,7 @@
                 @foreach (var s in Enum.GetValues<SettlementStatus>()) { <option value="@s">@s.Text()</option> }
             </select>
         </div>
-        @if (settlements is null || settlements.TotalCount == 0) { <EmptyState Icon="🧾" Title="Chưa có phiếu đối soát" /> }
+        @if (settlements is null || settlements.TotalCount == 0) { <EmptyState Icon="receipt" Title="Chưa có phiếu đối soát" /> }
         else
         {
             <div class="table-scroll">
@@ -97,7 +97,7 @@
     }
     else
     {
-        @if (cod is null || cod.TotalCount == 0) { <EmptyState Icon="💵" Title="Chưa có giao dịch COD" /> }
+        @if (cod is null || cod.TotalCount == 0) { <EmptyState Icon="banknote" Title="Chưa có giao dịch COD" /> }
         else
         {
             <div class="table-scroll">

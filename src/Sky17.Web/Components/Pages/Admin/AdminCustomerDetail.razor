@@ -3,7 +3,7 @@
 @inject IAdminService Admin
 
 @if (Loading) { <Skeleton Cards="1" Lines="6" /> }
-else if (d is null) { <EmptyState Icon="☺" Title="Không tìm thấy khách hàng"><a class="btn" href="/admin/customers">Về danh sách</a></EmptyState> }
+else if (d is null) { <EmptyState Icon="people" Title="Không tìm thấy khách hàng"><a class="btn" href="/admin/customers">Về danh sách</a></EmptyState> }
 else
 {
     <PageHeader Title="@d.Customer.FullName" Subtitle="@($"{d.Customer.Email} · {d.Customer.PhoneNumber}")">
@@ -21,7 +21,7 @@ else
     <div class="grid-2">
         <section class="card">
             <h2>Lịch sử đơn hàng</h2>
-            @if (d.Orders.Count == 0) { <EmptyState Icon="📭" Title="Chưa có đơn hàng" /> }
+            @if (d.Orders.Count == 0) { <EmptyState Icon="tray" Title="Chưa có đơn hàng" /> }
             @foreach (var o in d.Orders)
             {
                 <a class="row-item" href="/admin/orders/@o.Id">

@@ -12,16 +12,16 @@ public sealed record LoginPortal(
 
 public static class LoginPortals
 {
-    public static readonly LoginPortal Customer = new("customer", "/login", "/", Roles.Customer, "🛍️",
+    public static readonly LoginPortal Customer = new("customer", "/login", "/", Roles.Customer, "bag",
         "Đăng nhập", "Đặt món giao hỏa tốc từ các cửa hàng quanh bạn.", true, "/Account/Register?kind=customer");
 
-    public static readonly LoginPortal Seller = new("seller", "/seller/login", "/seller", Roles.Seller, "🏪",
+    public static readonly LoginPortal Seller = new("seller", "/seller/login", "/seller", Roles.Seller, "storefront",
         "Đăng nhập người bán", "Quản lý cửa hàng, đơn hàng và doanh thu.", false, "/Account/Register?kind=seller");
 
-    public static readonly LoginPortal Driver = new("driver", "/driver/login", "/driver", Roles.Driver, "🛵",
+    public static readonly LoginPortal Driver = new("driver", "/driver/login", "/driver", Roles.Driver, "scooter",
         "Đăng nhập tài xế", "Bật trực tuyến để nhận chuyến gần bạn.", false, "/Account/Register?kind=driver");
 
-    public static readonly LoginPortal Admin = new("admin", "/admin/login", "/admin", Roles.Admin, "🛡️",
+    public static readonly LoginPortal Admin = new("admin", "/admin/login", "/admin", Roles.Admin, "shield",
         "Đăng nhập quản trị", "Khu vực dành riêng cho quản trị viên Sky 17.", false, null);
 
     public static readonly IReadOnlyList<LoginPortal> All = [Customer, Seller, Driver, Admin];

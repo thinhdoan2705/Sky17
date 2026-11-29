@@ -20,7 +20,7 @@ else
     <div class="grid-half">
         <section class="card">
             <h2>Lịch sử thu hộ COD</h2>
-            @if (e.CodRecords.Count == 0) { <EmptyState Icon="💵" Title="Chưa có giao dịch" /> }
+            @if (e.CodRecords.Count == 0) { <EmptyState Icon="banknote" Title="Chưa có giao dịch" /> }
             @foreach (var c in e.CodRecords)
             {
                 <div class="row-item">
@@ -32,7 +32,7 @@ else
         </section>
         <section class="card">
             <h2>Phiếu đối soát</h2>
-            @if (e.Settlements.Count == 0) { <EmptyState Icon="🧾" Title="Chưa có phiếu đối soát" Text="Quản trị viên sẽ lập phiếu khi bạn nộp tiền COD." /> }
+            @if (e.Settlements.Count == 0) { <EmptyState Icon="receipt" Title="Chưa có phiếu đối soát" Text="Quản trị viên sẽ lập phiếu khi bạn nộp tiền COD." /> }
             @foreach (var s in e.Settlements)
             {
                 <div class="row-item">

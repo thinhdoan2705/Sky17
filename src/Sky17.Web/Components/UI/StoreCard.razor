@@ -1,12 +1,10 @@
-<a class="card store-card" href="/stores/@Store.Id">
-    <div class="store-art">
-        @if (!string.IsNullOrEmpty(Store.LogoUrl)) { <img src="@Store.LogoUrl" alt="@Store.Name" /> } else { @Store.Emoji }
-    </div>
-    <h3>@Store.Name</h3>
-    <div class="meta">
-        <span>@(Store.Tagline ?? "Cửa hàng") · @Store.ProductCount món</span>
-        @if (Store.IsOpenNow) { <span class="success-text">Đang mở</span> } else { <span class="closed">Đóng cửa</span> }
-    </div>
+<a class="store-tile" href="/stores/@Store.Id">
+    <Thumb ImageUrl="@Store.LogoUrl" Glyph="@Store.Emoji" Alt="@Store.Name" Class="tile-art" />
+    <span class="tile-body">
+        <span class="tile-name">@Store.Name</span>
+        <span class="tile-meta">@(Store.Tagline ?? "Cửa hàng") · @Store.ProductCount món</span>
+        @if (Store.IsOpenNow) { <span class="tile-status open">Đang mở cửa</span> } else { <span class="tile-status">Đã đóng cửa</span> }
+    </span>
 </a>
 
 @code {

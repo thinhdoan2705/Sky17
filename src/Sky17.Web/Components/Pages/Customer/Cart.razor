@@ -9,7 +9,7 @@
 @if (Loading) { <Skeleton Lines="5" /> }
 else if (carts.Count == 0)
 {
-    <div class="card"><EmptyState Icon="🛒" Title="Giỏ hàng đang trống" Text="Hãy chọn vài món ngon nhé!"><a class="btn" href="/search">Tìm món ăn</a></EmptyState></div>
+    <div class="card"><EmptyState Icon="bag" Title="Giỏ hàng đang trống" Text="Hãy chọn vài món ngon nhé!"><a class="btn" href="/search">Tìm món ăn</a></EmptyState></div>
 }
 else
 {
@@ -17,30 +17,30 @@ else
     {
         <div class="checkout-grid cart-store">
             <section class="card">
-                <div class="section-title">
-                    <h2>🏪 @cart.StoreName</h2>
-                    <span class="flex">
-                        <a class="link small" href="/stores/@cart.StoreId">+ Thêm món</a>
-                        <button class="btn btn-ghost btn-sm danger-text" disabled="@Busy" @onclick="() => clearStoreId = cart.StoreId">🗑 Xóa giỏ</button>
-                    </span>
+                <div class="cart-store-head">
+                    <span class="row-icon tinted"><Icon Name="storefront" Size="18" /></span>
+                    <h2>@cart.StoreName</h2>
+                    <a class="btn btn-soft btn-sm" href="/stores/@cart.StoreId"><Icon Name="plus" Size="15" Stroke="2.4" /> Thêm món</a>
+                    <button class="icon-btn" aria-label="Xóa giỏ hàng @cart.StoreName" title="Xóa giỏ" disabled="@Busy" @onclick="() => clearStoreId = cart.StoreId"><Icon Name="trash" Size="17" /></button>
                 </div>
                 @foreach (var l in cart.Lines)
                 {
-                    <div class="row-item">
-                        <div class="avatar" style="width:52px;height:52px;font-size:26px">
-                            @if (l.ImageUrl is not null) { <img src="@l.ImageUrl" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:11px" /> } else { @l.Emoji }
-                        </div>
-                        <div class="grow">
-                            <strong>@l.Name</strong>
+                    <div class="cart-line">
+                        <Thumb ImageUrl="@l.ImageUrl" Glyph="@l.Emoji" Alt="@l.Name" Class="cart-thumb" />
+                        <div class="cart-line-body">
+                            <div class="cart-line-top">
+                                <strong>@l.Name</strong>
+                                <b class="cart-line-total">@Fmt.Vnd(l.LineTotal)</b>
+                            </div>
                             <span class="muted small">@Fmt.Vnd(l.UnitPrice)@(l.IsAvailable ? "" : " · Hết hàng")</span>
+                            <div class="qty">
+                                <button aria-label="@(l.Quantity <= 1 ? $"Xóa {l.Name}" : "Giảm")" disabled="@Busy" @onclick="() => SetQty(l.ProductId, l.Quantity - 1)">
+                                    @if (l.Quantity <= 1) { <Icon Name="trash" Size="15" Stroke="2" /> } else { <Icon Name="minus" Size="16" Stroke="2.4" /> }
+                                </button>
+                                <span aria-live="polite">@l.Quantity</span>
+                                <button aria-label="Tăng" disabled="@(Busy || l.Quantity >= l.Stock)" @onclick="() => SetQty(l.ProductId, l.Quantity + 1)"><Icon Name="plus" Size="16" Stroke="2.4" /></button>
+                            </div>
                         </div>
-                        <div class="qty">
-                            <button aria-label="Giảm" disabled="@Busy" @onclick="() => SetQty(l.ProductId, l.Quantity - 1)">−</button>
-                            <span>@l.Quantity</span>
-                            <button aria-label="Tăng" disabled="@(Busy || l.Quantity >= l.Stock)" @onclick="() => SetQty(l.ProductId, l.Quantity + 1)">+</button>
-                        </div>
-                        <b style="min-width:80px;text-align:right">@Fmt.Vnd(l.LineTotal)</b>
-                        <button class="icon-btn" aria-label="Xóa @l.Name" disabled="@Busy" @onclick="() => SetQty(l.ProductId, 0)">✕</button>
                     </div>
                 }
             </section>
@@ -52,7 +52,7 @@ else
                 <div class="order-line total"><span>Tổng cộng</span><span class="primary-text">@Fmt.Vnd(cart.Total)</span></div>
                 <p class="small muted">Phí giao được tính lại theo quãng đường khi bạn ghim điểm giao ở bước thanh toán.</p>
                 <a class="btn btn-block" href="@(cart.CanCheckout ? $"/checkout/{cart.StoreId}" : null)" aria-disabled="@(!cart.CanCheckout)"
-                   style="@(cart.CanCheckout ? "" : "opacity:.5;pointer-events:none")">Đặt đơn tại @cart.StoreName →</a>
+                   style="@(cart.CanCheckout ? "" : "opacity:.5;pointer-events:none")">Đặt đơn tại @cart.StoreName</a>
             </aside>
         </div>
     }

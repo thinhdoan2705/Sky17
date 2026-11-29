@@ -7,63 +7,73 @@
 
 <AuthorizeView Roles="Customer">
     <Authorized>
-        <a class="address-bar" href="/addresses">
-            <span style="font-size:20px">📍</span>
-            <div class="grow">
-                <div class="small muted">Giao đến</div>
-                <b>@(defaultAddress?.FullText ?? "Thêm địa chỉ giao hàng")</b>
-            </div>
-            <span class="link small">Đổi ›</span>
+        <a class="deliver-to" href="/addresses">
+            <span class="deliver-icon"><Icon Name="location" Size="18" Stroke="2" /></span>
+            <span class="grow">
+                <span class="deliver-caption">Giao đến</span>
+                <span class="deliver-address">@(defaultAddress?.FullText ?? "Thêm địa chỉ giao hàng")</span>
+            </span>
+            <Icon Name="chevron-down" Size="16" Stroke="2.2" Class="deliver-chevron" />
         </a>
     </Authorized>
 </AuthorizeView>
 
-<form class="mobile-search" @onsubmit="Search">
-    <input class="shop-search" style="min-width:0;width:100%" placeholder="Tìm đồ ăn, thức uống..." @bind="query" aria-label="Tìm kiếm" />
+<form class="search-field home-search" @onsubmit="Search" role="search">
+    <Icon Name="search" Size="18" />
+    <input type="search" placeholder="Tìm đồ ăn, thức uống, cửa hàng" @bind="query" aria-label="Tìm kiếm món ăn" />
 </form>
 
 @if (!serviceAvailable)
 {
-    <div class="alert alert-warning">⚠️ Dịch vụ giao hàng đang tạm ngưng. Bạn vẫn có thể xem thực đơn nhưng chưa thể đặt đơn mới.</div>
+    <div class="alert alert-warning"><Icon Name="warning" Size="18" /> Dịch vụ giao hàng đang tạm ngưng. Bạn vẫn xem được thực đơn nhưng chưa thể đặt đơn mới.</div>
 }
 
-<div class="hero">
-    <div>
-        <span style="font-weight:800;color:#cfdefe;letter-spacing:1.8px;font-size:11px">SHIP HOẢ TỐC SKY 17</span>
-        <h1>Đặt món yêu thích,<br>giao nhanh tận cửa! ⚡</h1>
-        <p>Đặt hàng dễ dàng, theo dõi minh bạch, thanh toán khi nhận hàng.</p>
-        <a class="btn" style="background:white;color:#1769e0" href="#products">Khám phá ngay →</a>
+<section class="promo" aria-label="Giới thiệu">
+    <div class="promo-text">
+        <span class="promo-eyebrow">Giao hoả tốc</span>
+        <h1 class="promo-title">Món ngon quanh bạn, giao tận cửa</h1>
+        <p class="promo-sub">Theo dõi đơn theo thời gian thực · Thanh toán khi nhận hàng</p>
+        <a class="btn btn-sm promo-cta" href="/search">Khám phá món ngon</a>
     </div>
-    <div class="hero-emoji">🛵</div>
-</div>
+    <div class="promo-art" aria-hidden="true"><Icon Name="scooter" Size="44" Stroke="1.6" /></div>
+</section>
 
-<div class="customer-section">
-    <div class="section-title"><h2>Khám phá danh mục</h2><span class="muted small">Chọn món theo sở thích của bạn</span></div>
-    <div class="customer-categories">
-        <button class="category @(CategoryId is null ? "active" : "")" @onclick="() => ChooseCategory(null)"><span>✨</span>Tất cả</button>
-        @foreach (var c in categories)
-        {
-            <button class="category @(CategoryId == c.Id ? "active" : "")" @onclick="() => ChooseCategory(c.Id)"><span>@c.Emoji</span>@c.Name</button>
-        }
+<nav class="category-pills" aria-label="Danh mục">
+    <button class="pill @(CategoryId is null ? "active" : "")" aria-pressed="@(CategoryId is null)" @onclick="() => ChooseCategory(null)">Tất cả</button>
+    @foreach (var c in categories)
+    {
+        <button class="pill @(CategoryId == c.Id ? "active" : "")" aria-pressed="@(CategoryId == c.Id)" @onclick="() => ChooseCategory(c.Id)">@c.Name</button>
+    }
+</nav>
+
+<section class="home-section" id="stores">
+    <div class="section-head">
+        <h2>Cửa hàng nổi bật</h2>
+        <a href="/stores" class="section-link">Xem tất cả <Icon Name="chevron-right" Size="14" Stroke="2.4" /></a>
     </div>
-</div>
-
-<section class="customer-section" id="stores">
-    <div class="section-title"><h2>Cửa hàng nổi bật</h2><a href="/stores" class="link">Xem tất cả →</a></div>
-    @if (Loading) { <Skeleton Lines="3" /> }
-    else if (stores.Count == 0) { <EmptyState Icon="🏪" Title="Chưa có cửa hàng hoạt động" /> }
+    @if (Loading)
+    {
+        <div class="store-rail">@for (var i = 0; i < 3; i++) { <div class="store-tile skeleton-tile"><div class="skeleton tile-art"></div><div class="skeleton skeleton-line" style="width:70%"></div><div class="skeleton skeleton-line" style="width:45%"></div></div> }</div>
+    }
+    else if (stores.Count == 0) { <EmptyState Icon="storefront" Title="Chưa có cửa hàng hoạt động" Text="Các cửa hàng sẽ xuất hiện ở đây khi bắt đầu nhận đơn." /> }
     else
     {
-        <div class="store-grid">
-            @foreach (var s in stores.Take(6)) { <StoreCard Store="s" /> }
+        <div class="store-rail">
+            @foreach (var s in stores.Take(8)) { <StoreCard Store="s" /> }
         </div>
     }
 </section>
 
-<section class="customer-section" id="products">
-    <div class="section-title"><h2>Món ngon hôm nay 🔥</h2><span class="muted small">@products.Count món</span></div>
-    @if (Loading) { <Skeleton Lines="4" /> }
-    else if (products.Count == 0) { <EmptyState Icon="🍽️" Title="Chưa có món trong danh mục này" /> }
+<section class="home-section" id="products">
+    <div class="section-head">
+        <h2>@(CategoryId is { } cid && categories.FirstOrDefault(c => c.Id == cid) is { } cat ? cat.Name : "Món ngon hôm nay")</h2>
+        @if (!Loading && products.Count > 0) { <span class="section-meta">@products.Count món</span> }
+    </div>
+    @if (Loading)
+    {
+        <div class="product-list">@for (var i = 0; i < 4; i++) { <div class="product skeleton-row"><div class="skeleton product-photo"></div><div class="grow"><div class="skeleton skeleton-line" style="width:70%"></div><div class="skeleton skeleton-line" style="width:40%"></div></div></div> }</div>
+    }
+    else if (products.Count == 0) { <EmptyState Icon="fork-knife" Title="Chưa có món trong danh mục này" Text="Thử chọn danh mục khác nhé."><button class="btn btn-soft btn-sm" @onclick="() => ChooseCategory(null)">Xem tất cả món</button></EmptyState> }
     else
     {
         <div class="product-list">

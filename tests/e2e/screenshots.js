@@ -1,5 +1,5 @@
 // Captures the main screens of every portal at phone size (and a few at desktop size) for design review.
-// Usage: node tests/e2e/screenshots.js http://localhost:5299 <outDir>
+// Usage: [VIEWPORT=393x852] [ONLY=customer,driver,seller,admin] node tests/e2e/screenshots.js http://localhost:5299 <outDir>
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
@@ -9,7 +9,8 @@ const OUT = process.argv[3] || path.join(__dirname, 'screens');
 const PASSWORD = JSON.parse(fs.readFileSync(path.join(__dirname, '../../src/Sky17.Web/appsettings.Development.json'), 'utf8')).Seed.DemoPassword;
 fs.mkdirSync(OUT, { recursive: true });
 
-const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN',
+const [VW, VH] = (process.env.VIEWPORT || '390x844').split('x').map(Number);
+const phone = { viewport: { width: VW, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'vi-VN',
     geolocation: { latitude: 10.9831, longitude: 106.6531 }, permissions: ['geolocation'] };
 
 async function shoot(page, name, url, { full = false, before } = {}) {

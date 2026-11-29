@@ -8,7 +8,7 @@
 @if (Loading) { <Skeleton Lines="5" /> }
 else if (page is null || page.TotalCount == 0)
 {
-    <div class="card"><EmptyState Icon="📦" Title="Bạn chưa có đơn hàng nào"><a class="btn" href="/">Đặt món ngay</a></EmptyState></div>
+    <div class="card"><EmptyState Icon="shippingbox" Title="Bạn chưa có đơn hàng nào"><a class="btn" href="/">Đặt món ngay</a></EmptyState></div>
 }
 else
 {
@@ -16,7 +16,7 @@ else
         @foreach (var o in page.Items)
         {
             <a class="card row-item" href="/orders/@o.Code" style="padding:16px">
-                <div class="avatar">📦</div>
+                <div class="avatar"><Icon Name="bag" Size="20" /></div>
                 <div class="grow">
                     <strong>@o.Code · @o.StoreName</strong>
                     <span class="small muted">@o.ItemCount món · @Fmt.Time(o.PlacedAtUtc)</span>

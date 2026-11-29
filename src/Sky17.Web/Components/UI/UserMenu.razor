@@ -16,20 +16,20 @@
                         <div class="small muted">@string.Join(" · ", Roles.All.Where(context.User.IsInRole).Select(Labels.RoleText))</div>
                     </div>
                 </div>
-                @if (context.User.IsInRole(Roles.Admin)) { <a class="dd-item" href="/admin">🛡️ Trang quản trị</a> }
-                @if (context.User.IsInRole(Roles.Seller)) { <a class="dd-item" href="/seller">🏪 Quản lý cửa hàng</a> }
-                @if (context.User.IsInRole(Roles.Driver)) { <a class="dd-item" href="/driver">🛵 Ứng dụng tài xế</a> }
+                @if (context.User.IsInRole(Roles.Admin)) { <a class="dd-item" href="/admin"><Icon Name="shield" Size="20" /> Trang quản trị</a> }
+                @if (context.User.IsInRole(Roles.Seller)) { <a class="dd-item" href="/seller"><Icon Name="storefront" Size="20" /> Quản lý cửa hàng</a> }
+                @if (context.User.IsInRole(Roles.Driver)) { <a class="dd-item" href="/driver"><Icon Name="scooter" Size="20" /> Ứng dụng tài xế</a> }
                 @if (context.User.IsInRole(Roles.Customer))
                 {
-                    <a class="dd-item" href="/orders">📦 Đơn hàng của tôi</a>
-                    <a class="dd-item" href="/addresses">📍 Sổ địa chỉ</a>
+                    <a class="dd-item" href="/orders"><Icon Name="receipt" Size="20" /> Đơn hàng của tôi</a>
+                    <a class="dd-item" href="/addresses"><Icon Name="location" Size="20" /> Sổ địa chỉ</a>
                 }
-                <a class="dd-item" href="/profile">👤 Hồ sơ cá nhân</a>
-                <a class="dd-item" href="/Account/Manage/ChangePassword" data-enhance-nav="false">🔑 Đổi mật khẩu</a>
+                <a class="dd-item" href="/profile"><Icon Name="person" Size="20" /> Hồ sơ cá nhân</a>
+                <a class="dd-item" href="/Account/Manage/ChangePassword" data-enhance-nav="false"><Icon Name="key" Size="20" /> Đổi mật khẩu</a>
                 <form action="/Account/Logout" method="post" data-enhance="false">
                     <AntiforgeryToken />
                     <input type="hidden" name="returnUrl" value="@LogoutReturnUrl" />
-                    <button type="submit" class="dd-item danger-text">↩ Đăng xuất</button>
+                    <button type="submit" class="dd-item danger-text"><Icon Name="logout" Size="20" /> Đăng xuất</button>
                 </form>
             </div>
         }

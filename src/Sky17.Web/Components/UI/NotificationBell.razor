@@ -6,7 +6,7 @@
 <AuthorizeView>
     <Authorized>
         <button class="icon-circle" aria-label="Thông báo" @onclick="ToggleAsync">
-            🔔
+            <Icon Name="bell" Size="21" />
             @if (unread > 0) { <span class="badge-dot">@(unread > 99 ? "99+" : unread)</span> }
         </button>
         @if (open)
@@ -20,7 +20,7 @@
                 <div class="dropdown-list">
                     @if (items.Count == 0)
                     {
-                        <div class="empty">Chưa có thông báo</div>
+                        <div class="empty"><Icon Name="bell" Size="28" /><div>Chưa có thông báo</div></div>
                     }
                     @foreach (var n in items)
                     {

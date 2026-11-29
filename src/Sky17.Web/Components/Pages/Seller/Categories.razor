@@ -11,7 +11,7 @@
         <div class="grid-half">
             <section class="card">
                 <h2>Danh mục của cửa hàng</h2>
-                @if (!list.Any(c => c.StoreId is not null)) { <EmptyState Icon="☷" Title="Chưa có danh mục riêng" Text="Tạo danh mục như “Món mới”, “Combo”..." /> }
+                @if (!list.Any(c => c.StoreId is not null)) { <EmptyState Icon="grid" Title="Chưa có danh mục riêng" Text="Tạo danh mục như “Món mới”, “Combo”..." /> }
                 @foreach (var c in list.Where(c => c.StoreId is not null))
                 {
                     <div class="row-item">

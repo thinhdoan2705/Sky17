@@ -16,7 +16,7 @@
             </select>
         </div>
         @if (Loading) { <Skeleton Lines="6" /> }
-        else if (Filtered.Count == 0) { <EmptyState Icon="▦" Title="Không có sản phẩm"><a class="btn" href="/seller/products/new">+ Thêm sản phẩm</a></EmptyState> }
+        else if (Filtered.Count == 0) { <EmptyState Icon="grid" Title="Không có sản phẩm"><a class="btn" href="/seller/products/new">+ Thêm sản phẩm</a></EmptyState> }
         else
         {
             <div class="table-scroll">

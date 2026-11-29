@@ -14,7 +14,7 @@
         <div class="order-line"><span class="muted">Phí giao hàng (@Fmt.Distance(Order.DistanceMeters))</span><strong>@Fmt.Vnd(Order.DeliveryFee)</strong></div>
         @if (Order.DiscountAmount > 0) { <div class="order-line"><span class="muted">Giảm giá</span><strong>-@Fmt.Vnd(Order.DiscountAmount)</strong></div> }
         <div class="order-line total"><span>Tổng cộng (COD)</span><span class="primary-text">@Fmt.Vnd(Order.GrandTotal)</span></div>
-        <div class="order-line"><span class="muted">Thanh toán</span><span>💵 Tiền mặt khi nhận hàng · @Order.PaymentStatus.Text()</span></div>
+        <div class="order-line"><span class="muted">Thanh toán</span><span>Tiền mặt khi nhận hàng · @Order.PaymentStatus.Text()</span></div>
         @if (ShowFinance)
         {
             <div class="order-line"><span class="muted">Phí nền tảng</span><span>@Fmt.Vnd(Order.PlatformFee)</span></div>

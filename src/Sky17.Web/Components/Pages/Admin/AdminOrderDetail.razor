@@ -3,7 +3,7 @@
 @inject IAdminService Admin
 
 @if (Loading) { <Skeleton Cards="1" Lines="6" /> }
-else if (o is null) { <EmptyState Icon="📦" Title="@(LoadError ?? "Không tìm thấy đơn hàng")"><a class="btn" href="/admin/orders">Về danh sách</a></EmptyState> }
+else if (o is null) { <EmptyState Icon="shippingbox" Title="@(LoadError ?? "Không tìm thấy đơn hàng")"><a class="btn" href="/admin/orders">Về danh sách</a></EmptyState> }
 else
 {
     <PageHeader Title="@($"Đơn {o.Code}")" Subtitle="@($"{o.StoreName} · đặt lúc {Fmt.Time(o.PlacedAtUtc)}")">
@@ -102,7 +102,7 @@ else
 }
 
 <Modal Open="dialog == Dialog.Assign" OpenChanged="Close" Title="Phân công tài xế">
-    @if (drivers.Count == 0) { <EmptyState Icon="🛵" Title="Không có tài xế khả dụng" Text="Chỉ tài xế đã duyệt và tài khoản đang hoạt động mới được phân công." /> }
+    @if (drivers.Count == 0) { <EmptyState Icon="scooter" Title="Không có tài xế khả dụng" Text="Chỉ tài xế đã duyệt và tài khoản đang hoạt động mới được phân công." /> }
     @foreach (var dr in drivers)
     {
         <label class="row-item" style="cursor:pointer">
