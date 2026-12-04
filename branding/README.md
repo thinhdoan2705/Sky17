@@ -1,6 +1,6 @@
 # Express Sky17 branding
 
-`source/` holds the supplied artwork (Express-Sky17-Assets): `icon-main`, `icon-customer`, `icon-store`, `icon-driver`, `icon-admin` (1024 px), `logo-web.png`, `favicon.ico`. The PNGs are RGB with a light background, rounded corners and a soft shadow baked in, and there is no vector source.
+`source/` holds the supplied artwork (Express-Sky17-Assets): `icon-main`, `icon-store`, `icon-driver`, `icon-admin` (1024 px), `logo-web.png`, `favicon.ico`. `icon-customer-1024.png` is the separate "Ship Hoả Tốc Sky17" artwork chosen for the customer app (rounded square on black, no corner badge, so its Android icon fills the mask at 74 dp). The PNGs are RGB with a light background, rounded corners and a soft shadow baked in, and there is no vector source.
 
 `generate.ps1` (Windows PowerShell 5.1 + System.Drawing, helper `BrandTool.cs`) derives everything the apps use:
 

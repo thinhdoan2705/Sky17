@@ -110,6 +110,23 @@ public static class BrandTool
         Save(o, new Rectangle(crop, crop, o.W - 2 * crop, o.H - 2 * crop), dst, outSize, outSize, 0, 0, outSize);
     }
 
+    /// <summary>iOS app icon: full-bleed, opaque (the App Store rejects an alpha channel), the system applies the mask.</summary>
+    public static void IconSquareOpaque(string src, string dst, int outSize)
+    {
+        int crop; var o = FullBleed(src, out crop);
+        using (var full = o.ToBitmap())
+        using (var outBmp = new Bitmap(outSize, outSize, PixelFormat.Format24bppRgb))
+        using (var g = Graphics.FromImage(outBmp))
+        using (var ia = new ImageAttributes())
+        {
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            ia.SetWrapMode(WrapMode.TileFlipXY);
+            g.DrawImage(full, new Rectangle(0, 0, outSize, outSize), crop, crop, o.W - 2 * crop, o.H - 2 * crop, GraphicsUnit.Pixel, ia);
+            outBmp.Save(dst, ImageFormat.Png);
+        }
+    }
+
     /// <summary>
     /// Android adaptive-icon foreground (canvas 108dp = <paramref name="canvas"/> px). The full-bleed artwork fills
     /// <paramref name="artDp"/> dp in the centre; the launcher mask shows the central 72dp in its own shape.

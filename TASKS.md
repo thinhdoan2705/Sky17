@@ -51,7 +51,8 @@ Verification used: `dotnet build` (0 errors), `dotnet test` (50/50), migrations 
 - ✅ **Design review v2** (`DESIGN_SYSTEM.md`, `UI_UX_GUIDELINES.md`): brand tokens with AA contrast, dark mode, 4-item tab bar, redesigned home/search/store/product/cart/checkout/tracking/profile/login, emoji icons replaced by SVG icons, skeletons & empty states, motion with reduced-motion support. Reviewed at 393×852 and 430×932 (light + dark).
 - ✅ **Express Sky17 branding + 4 Android apps** (`branding/`, `BrandLogo`): wordmark and portal icons on the web; customer / driver / store / admin apps each open their own login page and go straight in when already signed in; adaptive launcher icons from the supplied artwork.
 - 🟡 **Partner portals (store/driver/admin)**: they share the new tokens and dark mode, but some pages still use emoji glyphs inline (dashboards, driver job steps, incoming-order panel) — next design pass.
-- ⬜ **Push when the app is fully closed** (Firebase Cloud Messaging) and an **iOS app** — not done (need Firebase / Apple developer accounts).
+- 🟡 **iPhone apps** (`mobile/Sky17.iOS`, `mobile/build-ios.sh`): customer / driver / store / admin WKWebView shells with the same login pages, icons and native ring bridge as Android. Written and compiled on Windows; building, signing and testing need a Mac with Xcode and an Apple Developer account (TestFlight/App Store).
+- ⬜ **Push when the app is in the background or closed** (FCM for Android, APNs for iPhone) — not done (need Firebase / Apple push setup).
 - 🟡 **Store pins** — stores created before the map feature have no coordinates and show “? km” in search until the seller pins the location in *Hồ sơ cửa hàng*.
 - ⬜ **Store addresses** — still a single free-text field (registration and store profile); could reuse `AdminUnitPicker`.
 - ⬜ **SMS / OTP** — phone numbers are not verified by OTP and password reset still goes through e-mail; needs an SMS provider.

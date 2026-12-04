@@ -36,6 +36,16 @@ Copy-Item (S 'favicon.ico') (Join-Path $web 'favicon.ico') -Force
 #      a circular mask (72dp); the edge pixels are extended outwards so square/squircle masks show no seam.
 $apps = @{ customer = 'customer'; driver = 'driver'; seller = 'store'; admin = 'admin' }
 foreach ($app in $apps.Keys) {
-    [BrandTool]::AdaptiveForeground((S "icon-$($apps[$app])-1024.png"), (Join-Path $android "ic_launcher_${app}_fg.png"), 432, 66)
+    # The customer icon (Ship Hoa Toc Sky17 artwork) has no corner badge: let it fill the mask.
+    $artDp = if ($app -eq 'customer') { 74 } else { 66 }
+    [BrandTool]::AdaptiveForeground((S "icon-$($apps[$app])-1024.png"), (Join-Path $android "ic_launcher_${app}_fg.png"), 432, $artDp)
+}
+
+# ---- iOS app icons: one 1024px full-bleed opaque PNG per app (iOS applies its own rounded mask).
+foreach ($app in $apps.Keys) {
+    $set = Join-Path $root "mobile/Sky17.iOS/Icons/$app/AppIcon.appiconset"
+    New-Item -ItemType Directory -Force $set | Out-Null
+    [BrandTool]::IconSquareOpaque((S "icon-$($apps[$app])-1024.png"), (Join-Path $set 'icon-1024.png'), 1024)
+    Set-Content -Encoding ascii (Join-Path $set 'Contents.json') '{ "images": [ { "filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024" } ], "info": { "author": "xcode", "version": 1 } }'
 }
 Get-ChildItem $web, $android | Select-Object Name, Length | Format-Table -AutoSize

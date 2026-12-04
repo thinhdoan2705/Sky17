@@ -67,4 +67,53 @@ Cả 3 script cần `playwright-core` (`npm i -g playwright-core`, hoặc biến
 ## Giới hạn
 
 - Khi app bị **đóng hẳn** (vuốt khỏi đa nhiệm và hệ điều hành dừng service), hoặc điện thoại tắt mạng, sẽ không có chuông. Muốn đánh thức app đã đóng hẳn thì cần Firebase Cloud Messaging (FCM). Phần này chưa làm, cần tài khoản Firebase.
-- Chưa có bản iOS. Trên iPhone dùng trực tiếp trang web trong Safari; giao diện đã theo phong cách iOS. Bản iOS gốc cần máy Mac và tài khoản Apple Developer.
+- Bản iPhone: xem phần dưới.
+
+# Ứng dụng iPhone (iOS)
+
+Thư mục `Sky17.iOS/` là bản iPhone của 4 app trên: cùng cách làm (một mã nguồn C# .NET 10 `net10.0-ios`, WKWebView bọc trang web đã host), cùng tham số `Sky17App`, cùng bundle id, cùng trang mở đầu (trang đăng nhập riêng của từng app) và icon riêng cho từng app (`Icons/<app>/`, tạo bằng `branding/generate.ps1`).
+
+| App | `Sky17App` | Bundle id | Mở trang |
+|---|---|---|---|
+| Express Sky17 | `customer` | `vn.sky17.customer` | `/login` |
+| Sky17 Tài xế | `driver` | `vn.sky17.driver` | `/driver/login` |
+| Sky17 Cửa hàng | `seller` | `vn.sky17.merchant` | `/seller/login` |
+| Sky17 Quản trị | `admin` | `vn.sky17.admin` | `/admin/login` |
+
+Phần native: `window.Sky17Native` cùng API với Android (`ring`, `stopRing`, `isRinging`, `notify`…), nên chuông "có chuyến/đơn mới" trên web tự dùng chuông của app: âm "ding-dong" lặp lại (kêu cả khi gạt im lặng), rung, banner thông báo. Ngoài ra: quyền vị trí/camera/ảnh, gọi điện (`tel:`), mở bản đồ và trang ngoài bằng app tương ứng, kéo xuống để tải lại, vuốt từ mép trái để quay lại, trang "Không kết nối được máy chủ" (Thử lại / Đổi địa chỉ máy chủ), màn hình luôn sáng khi mở app Tài xế/Cửa hàng. User-Agent có `Sky17App/<app>/<version>` như Android.
+
+## Build (bắt buộc trên máy Mac)
+
+Apple chỉ cho build, ký và cài app iPhone bằng Xcode trên macOS. Trên Windows chỉ biên dịch được phần C# để kiểm tra lỗi.
+
+Chuẩn bị trên Mac: Xcode (bản mới nhất, mở một lần để cài thêm thành phần), .NET 10 SDK, `dotnet workload install ios`.
+
+```bash
+# Chạy thử trên Simulator (không cần tài khoản Apple):
+open -a Simulator
+./mobile/build-ios.sh --simulator --url http://localhost:5271            # cả 4 app
+./mobile/build-ios.sh --simulator --apps driver --url https://sky17.ten-mien.vn
+
+# File .ipa để cài lên iPhone thật / TestFlight / App Store:
+./mobile/build-ios.sh --url https://sky17.ten-mien.vn \
+  --sign "Apple Distribution: Ten cong ty (TEAMID)" \
+  --profile-customer "Sky17 Customer" --profile-driver "Sky17 Driver" \
+  --profile-seller "Sky17 Store" --profile-admin "Sky17 Admin"
+```
+
+Kết quả nằm ở `artifacts/ios/` (`sky17-<app>.ipa`, hoặc `sky17-<app>-simulator.app`).
+
+## Cài lên iPhone
+
+iPhone **không cài được file tải từ web** như APK. Có 3 cách, đều cần tài khoản Apple Developer (99 USD/năm):
+
+1. **TestFlight** (khuyến nghị để thử với tài xế, cửa hàng): tải .ipa lên App Store Connect (app *Transporter*), mời người dùng qua email hoặc link công khai, tối đa 10.000 người, mỗi bản dùng 90 ngày.
+2. **App Store**: phát hành công khai, cần Apple duyệt. App bọc web phải có chức năng riêng của app (chuông, thông báo, vị trí…) để không bị từ chối theo mục 4.2.
+3. **Ad Hoc**: đăng ký UDID từng máy (tối đa 100 máy/năm), cài qua Apple Configurator hoặc link nội bộ.
+
+Các bước một lần trên developer.apple.com: tạo 4 App ID (`vn.sky17.customer`, `vn.sky17.driver`, `vn.sky17.merchant`, `vn.sky17.admin`), chứng chỉ *Apple Distribution*, 4 provisioning profile (App Store hoặc Ad Hoc) và cài chúng vào máy Mac (mở file .mobileprovision).
+
+## Giới hạn của bản iPhone
+
+- iOS tạm dừng app khi ở nền sau vài giây, nên **chuông chỉ kêu khi app đang mở**. Để tài xế/cửa hàng nhận chuông khi app ở nền hoặc đã đóng cần push notification qua APNs (chứng chỉ push + gửi từ server). Phần này chưa làm.
+- Chưa được build và chạy thử trên máy Mac/iPhone thật (dự án được viết và biên dịch trên Windows).
